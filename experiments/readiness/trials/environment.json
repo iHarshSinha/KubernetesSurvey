@@ -1,0 +1,118 @@
+{
+  "kubernetes": {
+    "clientVersion": {
+      "major": "1",
+      "minor": "37",
+      "gitVersion": "v1.37.2",
+      "gitCommit": "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32",
+      "gitTreeState": "clean",
+      "buildDate": "2026-10-27T12:01:04Z",
+      "goVersion": "go1.26.10",
+      "compiler": "gc",
+      "platform": "darwin/arm64"
+    },
+    "kustomizeVersion": "v5.8.1",
+    "serverVersion": {
+      "major": "1",
+      "minor": "37",
+      "emulationMajor": "1",
+      "emulationMinor": "37",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "36",
+      "gitVersion": "v1.37.0",
+      "gitCommit": "f54c212e3a2f75d674b717a9b29052b20b60aefc",
+      "gitTreeState": "clean",
+      "buildDate": "2026-08-26T10:44:25Z",
+      "goVersion": "go1.26.6",
+      "compiler": "gc",
+      "platform": "linux/arm64"
+    }
+  },
+  "nodes": [
+    {
+      "capacity": {
+        "cpu": "12",
+        "ephemeral-storage": "1081100128256",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "hugepages-32Mi": "0",
+        "hugepages-64Ki": "0",
+        "memory": "8025148Ki",
+        "pods": "110"
+      },
+      "allocatable": {
+        "cpu": "12",
+        "ephemeral-storage": "1081100128256",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "hugepages-32Mi": "0",
+        "hugepages-64Ki": "0",
+        "memory": "8025148Ki",
+        "pods": "110"
+      },
+      "nodeInfo": {
+        "architecture": "arm64",
+        "bootID": "6088204d-195d-412f-a059-4cc7a640ff10",
+        "containerRuntimeVersion": "containerd://2.3.4",
+        "kernelVersion": "6.10.14-linuxkit",
+        "kubeProxyVersion": "",
+        "kubeletVersion": "v1.37.0",
+        "machineID": "c7552358bf1aab9f1f21b3de6a971616",
+        "operatingSystem": "linux",
+        "osImage": "Debian GNU/Linux 12 (bookworm)",
+        "runningInUserNamespace": false,
+        "swap": {
+          "capacity": 1073737728
+        },
+        "systemUUID": "c7552358bf1aab9f1f21b3de6a971616"
+      }
+    }
+  ],
+  "metrics_server_args": [
+    "--cert-dir=/tmp",
+    "--secure-port=4443",
+    "--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname",
+    "--kubelet-use-node-status-port",
+    "--metric-resolution=15s",
+    "--kubelet-insecure-tls"
+  ],
+  "metrics_api_node_sample": {
+    "kind": "NodeMetricsList",
+    "apiVersion": "metrics.k8s.io/v1beta1",
+    "metadata": {},
+    "items": [
+      {
+        "metadata": {
+          "name": "hpa-readiness",
+          "creationTimestamp": "2026-12-05T07:43:52Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "arm64",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "arm64",
+            "kubernetes.io/hostname": "hpa-readiness",
+            "kubernetes.io/os": "linux",
+            "minikube.k8s.io/commit": "7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+            "minikube.k8s.io/name": "hpa-readiness",
+            "minikube.k8s.io/primary": "true",
+            "minikube.k8s.io/updated_at": "2026_12_05T13_05_32_0700",
+            "minikube.k8s.io/version": "v1.39.0",
+            "node-role.kubernetes.io/control-plane": "",
+            "node.kubernetes.io/exclude-from-external-load-balancers": ""
+          }
+        },
+        "timestamp": "2026-12-05T07:43:32Z",
+        "window": "10.017s",
+        "usage": {
+          "cpu": "441576020n",
+          "memory": "994480Ki"
+        }
+      }
+    ]
+  },
+  "load_image": "docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "sha256": {
+    "run.py": "b8a6fd2e2c79e9d49a0e83e3cb67df4901c33bf0dc3f3a638b329f43a6eebfdd",
+    "workload.py": "a7b6631f04e64bda11e548b1136213779e04d5f4754140e8d60aa910e2d6d5ea",
+    "analyze.py": "0d322c69876e1cf50accf7ce06736b526c271a56e3cd809f7672fb04208382c5"
+  }
+}

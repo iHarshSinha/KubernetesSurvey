@@ -1,0 +1,17 @@
+{
+  "warm_on_time": 1.0,
+  "burst_on_time": 0.37166666666666665,
+  "tail_on_time": 0.9883333333333333,
+  "warm_success": 200,
+  "warm_offered": 200,
+  "state_samples": 124,
+  "state_errors": 0,
+  "dispatch_p99_s": 0.006269547000101738,
+  "replica_specs": [
+    2,
+    4
+  ],
+  "has_hpa": false,
+  "has_restart": false,
+  "expected_counts": true
+}

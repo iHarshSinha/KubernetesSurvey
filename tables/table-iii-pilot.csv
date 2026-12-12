@@ -1,0 +1,7 @@
+trial,paper_label,warm_offered,warm_timeouts,burst_offered,burst_http_200,original_recovery_s,aligned_recovery_s,deadline_recovery_s
+01-control,1 normal,400,0,7800,6121,,,90
+01-delay,1 delayed,400,0,7800,3053,,,
+02-delay,2 delayed,400,14,7800,4525,,,
+02-control,2 normal,400,7,7800,6267,90,90,90
+03-control,3 normal,400,0,7800,5881,100,100,100
+03-delay,3 delayed,400,3,7800,5541,120,120,115

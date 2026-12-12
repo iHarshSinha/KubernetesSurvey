@@ -1,0 +1,713 @@
+{
+  "trials": [
+    {
+      "trial": "01-00s",
+      "delay_s": 0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "warm_on_time": 1.0,
+      "p99_dispatch_lag_s": 0.005978597000023456,
+      "burst_statuses": {
+        "200": 1627,
+        "timeout": 1373
+      },
+      "full_burst_on_time": 0.32233333333333336,
+      "seconds_15_45_on_time": 0.0625,
+      "final_15_on_time": 0.9083333333333333,
+      "recovery_s": 75,
+      "five_second_on_time": [
+        0.14,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.375,
+        0.53,
+        0.545,
+        0.52,
+        0.725,
+        1.0,
+        1.0
+      ],
+      "first_hpa_increase": {
+        "poll_s": [
+          38.54078245162964,
+          38.59134244918823
+        ],
+        "current": 2,
+        "desired": 4,
+        "last_scale_s": 37.078354597091675,
+        "cpu_percent": 106
+      },
+      "first_new_reply_s": 41.44710269500001,
+      "peak_desired_during_burst": 4,
+      "deployment_transitions": [
+        {
+          "replicas": 2,
+          "poll_s": [
+            -21.266146421432495,
+            -21.22201156616211
+          ]
+        },
+        {
+          "replicas": 4,
+          "poll_s": [
+            38.54078245162964,
+            38.59134244918823
+          ]
+        }
+      ],
+      "hpa_events": [
+        {
+          "first_event_s": 37.078354597091675,
+          "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+        }
+      ],
+      "new_pods": [
+        {
+          "pod": "work-6d96b8c5bf-4cd57",
+          "ready_s": 41.078354597091675,
+          "container_start_s": 38.078354597091675,
+          "endpoint_poll_s": [
+            41.777915477752686,
+            41.839802503585815
+          ],
+          "first_reply_s": 41.44710269500001,
+          "work_socket_listening_s": 39.029550403
+        },
+        {
+          "pod": "work-6d96b8c5bf-k2tf7",
+          "ready_s": 42.078354597091675,
+          "container_start_s": 38.078354597091675,
+          "endpoint_poll_s": [
+            42.59521555900574,
+            42.64758563041687
+          ],
+          "first_reply_s": 42.39719073700002,
+          "work_socket_listening_s": 39.065964027999996
+        }
+      ],
+      "starting_pod_unready": {},
+      "starting_pod_probe_events": [],
+      "observed_pod_restarts": [],
+      "hpa_cpu_samples": 125,
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.00531458854675293,
+          0.08647942543029785
+        ],
+        [
+          -0.003950834274291992,
+          0.06305718421936035
+        ]
+      ]
+    },
+    {
+      "trial": "01-20s",
+      "delay_s": 20,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "warm_on_time": 1.0,
+      "p99_dispatch_lag_s": 0.004843291999975463,
+      "burst_statuses": {
+        "200": 1274,
+        "timeout": 1726
+      },
+      "full_burst_on_time": 0.18166666666666667,
+      "seconds_15_45_on_time": 0.008333333333333333,
+      "final_15_on_time": 0.5666666666666667,
+      "recovery_s": null,
+      "five_second_on_time": [
+        0.145,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.22,
+        0.24,
+        0.37,
+        0.495,
+        0.515,
+        0.69
+      ],
+      "first_hpa_increase": {
+        "poll_s": [
+          23.817381858825684,
+          23.870625019073486
+        ],
+        "current": 2,
+        "desired": 3,
+        "last_scale_s": 22.61669087409973,
+        "cpu_percent": 80
+      },
+      "first_new_reply_s": 44.37242373799995,
+      "peak_desired_during_burst": 4,
+      "deployment_transitions": [
+        {
+          "replicas": 2,
+          "poll_s": [
+            -21.082600116729736,
+            -21.03809404373169
+          ]
+        },
+        {
+          "replicas": 3,
+          "poll_s": [
+            23.817381858825684,
+            23.870625019073486
+          ]
+        },
+        {
+          "replicas": 4,
+          "poll_s": [
+            38.5811128616333,
+            38.62842798233032
+          ]
+        }
+      ],
+      "hpa_events": [
+        {
+          "first_event_s": 22.61669087409973,
+          "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target"
+        },
+        {
+          "first_event_s": 37.61669087409973,
+          "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+        }
+      ],
+      "new_pods": [
+        {
+          "pod": "work-65b69cb45f-h72nb",
+          "ready_s": 58.61669087409973,
+          "container_start_s": 37.61669087409973,
+          "endpoint_poll_s": [
+            59.746084690093994,
+            59.80860686302185
+          ],
+          "first_reply_s": 59.47303911999995,
+          "work_socket_listening_s": 39.11747194399999
+        },
+        {
+          "pod": "work-65b69cb45f-mt76n",
+          "ready_s": 43.61669087409973,
+          "container_start_s": 22.61669087409973,
+          "endpoint_poll_s": [
+            44.28685903549194,
+            44.34792399406433
+          ],
+          "first_reply_s": 44.37242373799995,
+          "work_socket_listening_s": 24.202903020999997
+        }
+      ],
+      "starting_pod_unready": {},
+      "starting_pod_probe_events": [],
+      "observed_pod_restarts": [],
+      "hpa_cpu_samples": 124,
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.005245208740234375,
+          0.07041668891906738
+        ],
+        [
+          -0.00368499755859375,
+          0.052488088607788086
+        ]
+      ]
+    },
+    {
+      "trial": "02-00s",
+      "delay_s": 0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "warm_on_time": 1.0,
+      "p99_dispatch_lag_s": 0.006077965999963908,
+      "burst_statuses": {
+        "200": 1599,
+        "timeout": 1401
+      },
+      "full_burst_on_time": 0.2876666666666667,
+      "seconds_15_45_on_time": 0.05333333333333334,
+      "final_15_on_time": 0.7933333333333333,
+      "recovery_s": null,
+      "five_second_on_time": [
+        0.15,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.32,
+        0.515,
+        0.465,
+        0.485,
+        0.545,
+        0.835,
+        1.0
+      ],
+      "first_hpa_increase": {
+        "poll_s": [
+          38.61567282676697,
+          38.66699695587158
+        ],
+        "current": 2,
+        "desired": 4,
+        "last_scale_s": 38.02651500701904,
+        "cpu_percent": 118
+      },
+      "first_new_reply_s": 41.34710881899997,
+      "peak_desired_during_burst": 4,
+      "deployment_transitions": [
+        {
+          "replicas": 2,
+          "poll_s": [
+            -21.08379578590393,
+            -21.037811994552612
+          ]
+        },
+        {
+          "replicas": 4,
+          "poll_s": [
+            38.61567282676697,
+            38.66699695587158
+          ]
+        }
+      ],
+      "hpa_events": [
+        {
+          "first_event_s": 38.02651500701904,
+          "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+        }
+      ],
+      "new_pods": [
+        {
+          "pod": "work-6d96b8c5bf-8rx2k",
+          "ready_s": 41.02651500701904,
+          "container_start_s": 38.02651500701904,
+          "endpoint_poll_s": [
+            41.85179090499878,
+            41.90106701850891
+          ],
+          "first_reply_s": 42.420843736999984,
+          "work_socket_listening_s": 39.21605748600001
+        },
+        {
+          "pod": "work-6d96b8c5bf-btjrb",
+          "ready_s": 41.02651500701904,
+          "container_start_s": 38.02651500701904,
+          "endpoint_poll_s": [
+            41.85179090499878,
+            41.90106701850891
+          ],
+          "first_reply_s": 41.34710881899997,
+          "work_socket_listening_s": 39.206125653000015
+        }
+      ],
+      "starting_pod_unready": {},
+      "starting_pod_probe_events": [],
+      "observed_pod_restarts": [],
+      "hpa_cpu_samples": 125,
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.004902362823486328,
+          0.06891274452209473
+        ],
+        [
+          -0.004065036773681641,
+          0.06856989860534668
+        ]
+      ]
+    },
+    {
+      "trial": "02-20s",
+      "delay_s": 20,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "warm_on_time": 1.0,
+      "p99_dispatch_lag_s": 0.00571354600003815,
+      "burst_statuses": {
+        "200": 1162,
+        "timeout": 1838
+      },
+      "full_burst_on_time": 0.178,
+      "seconds_15_45_on_time": 0.004166666666666667,
+      "final_15_on_time": 0.5216666666666666,
+      "recovery_s": null,
+      "five_second_on_time": [
+        0.095,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.32,
+        0.305,
+        0.36,
+        0.52,
+        0.455,
+        0.59
+      ],
+      "first_hpa_increase": {
+        "poll_s": [
+          23.88231086730957,
+          23.929887056350708
+        ],
+        "current": 2,
+        "desired": 3,
+        "last_scale_s": 22.602139949798584,
+        "cpu_percent": 87
+      },
+      "first_new_reply_s": 44.571851737999964,
+      "peak_desired_during_burst": 4,
+      "deployment_transitions": [
+        {
+          "replicas": 2,
+          "poll_s": [
+            -21.09307312965393,
+            -21.047868013381958
+          ]
+        },
+        {
+          "replicas": 3,
+          "poll_s": [
+            23.88231086730957,
+            23.929887056350708
+          ]
+        },
+        {
+          "replicas": 4,
+          "poll_s": [
+            38.64012289047241,
+            38.68740892410278
+          ]
+        }
+      ],
+      "hpa_events": [
+        {
+          "first_event_s": 22.602139949798584,
+          "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target"
+        },
+        {
+          "first_event_s": 37.602139949798584,
+          "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+        }
+      ],
+      "new_pods": [
+        {
+          "pod": "work-65b69cb45f-cl6xb",
+          "ready_s": 43.602139949798584,
+          "container_start_s": 22.602139949798584,
+          "endpoint_poll_s": [
+            44.34572386741638,
+            44.40852999687195
+          ],
+          "first_reply_s": 44.571851737999964,
+          "work_socket_listening_s": 24.259389978999934
+        },
+        {
+          "pod": "work-65b69cb45f-dvkf7",
+          "ready_s": 58.602139949798584,
+          "container_start_s": 38.602139949798584,
+          "endpoint_poll_s": [
+            59.80467891693115,
+            59.8626971244812
+          ],
+          "first_reply_s": 59.548488787,
+          "work_socket_listening_s": 39.211712026999976
+        }
+      ],
+      "starting_pod_unready": {},
+      "starting_pod_probe_events": [],
+      "observed_pod_restarts": [],
+      "hpa_cpu_samples": 124,
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.00499272346496582,
+          0.07297945022583008
+        ],
+        [
+          -0.004029273986816406,
+          0.06637382507324219
+        ]
+      ]
+    },
+    {
+      "trial": "03-20s",
+      "delay_s": 20,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "warm_on_time": 1.0,
+      "p99_dispatch_lag_s": 0.00663796100025138,
+      "burst_statuses": {
+        "200": 852,
+        "timeout": 2148
+      },
+      "full_burst_on_time": 0.10733333333333334,
+      "seconds_15_45_on_time": 0.0,
+      "final_15_on_time": 0.5033333333333333,
+      "recovery_s": null,
+      "five_second_on_time": [
+        0.075,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.43,
+        0.555,
+        0.525
+      ],
+      "first_hpa_increase": {
+        "poll_s": [
+          38.67918062210083,
+          38.734402656555176
+        ],
+        "current": 2,
+        "desired": 4,
+        "last_scale_s": 37.76012969017029,
+        "cpu_percent": 125
+      },
+      "first_new_reply_s": 59.6727213690001,
+      "peak_desired_during_burst": 4,
+      "deployment_transitions": [
+        {
+          "replicas": 2,
+          "poll_s": [
+            -21.0834903717041,
+            -21.038377285003662
+          ]
+        },
+        {
+          "replicas": 4,
+          "poll_s": [
+            38.67918062210083,
+            38.734402656555176
+          ]
+        }
+      ],
+      "hpa_events": [
+        {
+          "first_event_s": 37.76012969017029,
+          "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+        }
+      ],
+      "new_pods": [
+        {
+          "pod": "work-65b69cb45f-4vlz5",
+          "ready_s": 58.76012969017029,
+          "container_start_s": 38.76012969017029,
+          "endpoint_poll_s": [
+            60.0029776096344,
+            60.05900859832764
+          ],
+          "first_reply_s": 60.69747132800012,
+          "work_socket_listening_s": 39.39956340200001
+        },
+        {
+          "pod": "work-65b69cb45f-hr8vz",
+          "ready_s": 58.76012969017029,
+          "container_start_s": 38.76012969017029,
+          "endpoint_poll_s": [
+            60.0029776096344,
+            60.05900859832764
+          ],
+          "first_reply_s": 59.6727213690001,
+          "work_socket_listening_s": 39.40175665200013
+        }
+      ],
+      "starting_pod_unready": {},
+      "starting_pod_probe_events": [],
+      "observed_pod_restarts": [],
+      "hpa_cpu_samples": 128,
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.004654407501220703,
+          0.07258939743041992
+        ],
+        [
+          -0.0049495697021484375,
+          0.06572365760803223
+        ]
+      ]
+    },
+    {
+      "trial": "03-00s",
+      "delay_s": 0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "warm_on_time": 1.0,
+      "p99_dispatch_lag_s": 0.006254626000099961,
+      "burst_statuses": {
+        "200": 2020,
+        "timeout": 980
+      },
+      "full_burst_on_time": 0.4503333333333333,
+      "seconds_15_45_on_time": 0.1825,
+      "final_15_on_time": 0.9883333333333333,
+      "recovery_s": 60,
+      "five_second_on_time": [
+        0.13,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.185,
+        0.275,
+        0.245,
+        0.39,
+        0.575,
+        0.99,
+        1.0,
+        0.965,
+        1.0,
+        1.0
+      ],
+      "first_hpa_increase": {
+        "poll_s": [
+          23.83570623397827,
+          23.882063150405884
+        ],
+        "current": 2,
+        "desired": 3,
+        "last_scale_s": 23.04680323600769,
+        "cpu_percent": 76
+      },
+      "first_new_reply_s": 27.37304356499999,
+      "peak_desired_during_burst": 5,
+      "deployment_transitions": [
+        {
+          "replicas": 2,
+          "poll_s": [
+            -21.077767610549927,
+            -21.03753662109375
+          ]
+        },
+        {
+          "replicas": 3,
+          "poll_s": [
+            23.83570623397827,
+            23.882063150405884
+          ]
+        },
+        {
+          "replicas": 4,
+          "poll_s": [
+            38.43963003158569,
+            38.49587440490723
+          ]
+        },
+        {
+          "replicas": 5,
+          "poll_s": [
+            68.27972722053528,
+            68.32902812957764
+          ]
+        }
+      ],
+      "hpa_events": [
+        {
+          "first_event_s": 23.04680323600769,
+          "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target"
+        },
+        {
+          "first_event_s": 38.04680323600769,
+          "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+        },
+        {
+          "first_event_s": 68.04680323600769,
+          "message": "New size: 5; reason: cpu resource utilization (percentage of request) above target"
+        }
+      ],
+      "new_pods": [
+        {
+          "pod": "work-6d96b8c5bf-4n7k8",
+          "ready_s": 71.04680323600769,
+          "container_start_s": 68.04680323600769,
+          "endpoint_poll_s": [
+            71.4911253452301,
+            71.5428421497345
+          ],
+          "first_reply_s": 71.49731670899996,
+          "work_socket_listening_s": 69.20056049999994
+        },
+        {
+          "pod": "work-6d96b8c5bf-cbv79",
+          "ready_s": 27.04680323600769,
+          "container_start_s": 23.04680323600769,
+          "endpoint_poll_s": [
+            27.903197288513184,
+            27.959017276763916
+          ],
+          "first_reply_s": 27.37304356499999,
+          "work_socket_listening_s": 24.226710563000097
+        },
+        {
+          "pod": "work-6d96b8c5bf-hcjcn",
+          "ready_s": 41.04680323600769,
+          "container_start_s": 38.04680323600769,
+          "endpoint_poll_s": [
+            41.67599034309387,
+            41.728355169296265
+          ],
+          "first_reply_s": 41.547437529000035,
+          "work_socket_listening_s": 39.23313444500013
+        }
+      ],
+      "starting_pod_unready": {},
+      "starting_pod_probe_events": [],
+      "observed_pod_restarts": [],
+      "hpa_cpu_samples": 125,
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.0049707889556884766,
+          0.06586527824401855
+        ],
+        [
+          -0.003945827484130859,
+          0.06818032264709473
+        ]
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "normal": "01-00s",
+      "delayed": "01-20s",
+      "full_burst_delta_pp": -14.066666666666668,
+      "seconds_15_45_delta_pp": -5.416666666666667
+    },
+    {
+      "pair": 2,
+      "normal": "02-00s",
+      "delayed": "02-20s",
+      "full_burst_delta_pp": -10.966666666666669,
+      "seconds_15_45_delta_pp": -4.916666666666667
+    },
+    {
+      "pair": 3,
+      "normal": "03-00s",
+      "delayed": "03-20s",
+      "full_burst_delta_pp": -34.3,
+      "seconds_15_45_delta_pp": -18.25
+    }
+  ],
+  "median_paired_full_burst_delta_pp": -14.066666666666668
+}

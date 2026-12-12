@@ -1,0 +1,2 @@
+# Keep archived bytes identical across Git checkouts so the hashes remain valid.
+* -text

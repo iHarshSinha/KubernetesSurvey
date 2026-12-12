@@ -1,0 +1,7 @@
+{
+  "excluded_pair": 3,
+  "archive": "attempt-01-pair03",
+  "failure": "load-generator p99 dispatch lag exceeded 50 ms in the normal trial",
+  "failed_p99_dispatch_lag_s": 0.08956682199993793,
+  "replacement": "repeat both conditions in the original order"
+}

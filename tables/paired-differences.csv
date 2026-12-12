@@ -1,0 +1,10 @@
+mode,pair,window,offered_per_trial,normal_on_time,delayed_on_time,normal_minus_delayed_on_time,drop_pp_normal_minus_delayed
+scripted,1,scripted_primary,1200,780,149,631,52.583333333
+scripted,1,full_burst,3000,2002,1143,859,28.633333333
+hpa,1,full_burst,3000,967,545,422,14.066666667
+scripted,2,scripted_primary,1200,845,159,686,57.166666667
+scripted,2,full_burst,3000,2054,1216,838,27.933333333
+hpa,2,full_burst,3000,863,534,329,10.966666667
+scripted,3,scripted_primary,1200,814,162,652,54.333333333
+scripted,3,full_burst,3000,2039,1115,924,30.800000000
+hpa,3,full_burst,3000,1351,322,1029,34.300000000

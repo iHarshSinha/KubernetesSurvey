@@ -1,0 +1,29 @@
+{
+  "delay": 0,
+  "initial_pods": [
+    "work-6d96b8c5bf-5225q",
+    "work-6d96b8c5bf-9nnb9",
+    "work-6d96b8c5bf-ppk2b",
+    "work-6d96b8c5bf-srlr7"
+  ],
+  "initial_replicas": 4,
+  "phases": [
+    [
+      "warm",
+      12,
+      10
+    ],
+    [
+      "burst",
+      25,
+      40
+    ],
+    [
+      "cool",
+      5,
+      10
+    ]
+  ],
+  "target_replicas": 4,
+  "scale_at": null
+}

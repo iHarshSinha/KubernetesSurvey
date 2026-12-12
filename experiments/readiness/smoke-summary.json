@@ -1,0 +1,206 @@
+[
+  {
+    "label": "smoke-control",
+    "readiness_delay": 0,
+    "expected_requests": 5625,
+    "recorded_requests": 5625,
+    "scheduler_p99_lag_seconds": 0.005707263946533203,
+    "initial_pods": [
+      "readiness-app-857cc6786-66r84",
+      "readiness-app-857cc6786-qsz6k"
+    ],
+    "hpa_cpu_samples": 59,
+    "snapshot_errors": 0,
+    "peak_desired_replicas": 8,
+    "warm_success_p99_seconds": 0.021634500000004664,
+    "first_scale_out_seconds": 20.724271535873413,
+    "first_new_endpoint_seconds": 22.784315586090088,
+    "first_new_pod_start_to_ready_seconds": 2.0,
+    "burst_status_counts": {
+      "200": 3492,
+      "timeout": 1383
+    },
+    "burst_success_p99_seconds": 3.8697148350000248,
+    "recovery_seconds": null,
+    "windows": [
+      {
+        "burst_window_start_seconds": 0,
+        "success_p99_seconds": 3.950901918999989,
+        "completed_success_rps": 26.4
+      },
+      {
+        "burst_window_start_seconds": 5,
+        "success_p99_seconds": 3.8948330020000412,
+        "completed_success_rps": 24.4
+      },
+      {
+        "burst_window_start_seconds": 10,
+        "success_p99_seconds": 3.9502480849999984,
+        "completed_success_rps": 17.6
+      },
+      {
+        "burst_window_start_seconds": 15,
+        "success_p99_seconds": 3.9384270439999796,
+        "completed_success_rps": 20.0
+      },
+      {
+        "burst_window_start_seconds": 20,
+        "success_p99_seconds": 3.93254175200002,
+        "completed_success_rps": 28.4
+      },
+      {
+        "burst_window_start_seconds": 25,
+        "success_p99_seconds": 3.941367667999998,
+        "completed_success_rps": 35.4
+      },
+      {
+        "burst_window_start_seconds": 30,
+        "success_p99_seconds": 3.965424875999986,
+        "completed_success_rps": 34.6
+      },
+      {
+        "burst_window_start_seconds": 35,
+        "success_p99_seconds": 3.9149409180000134,
+        "completed_success_rps": 45.4
+      },
+      {
+        "burst_window_start_seconds": 40,
+        "success_p99_seconds": 3.8371854600000006,
+        "completed_success_rps": 62.0
+      },
+      {
+        "burst_window_start_seconds": 45,
+        "success_p99_seconds": 3.622673460000044,
+        "completed_success_rps": 65.2
+      },
+      {
+        "burst_window_start_seconds": 50,
+        "success_p99_seconds": 3.4115678759999923,
+        "completed_success_rps": 68.4
+      },
+      {
+        "burst_window_start_seconds": 55,
+        "success_p99_seconds": 3.3094274590000055,
+        "completed_success_rps": 67.6
+      },
+      {
+        "burst_window_start_seconds": 60,
+        "success_p99_seconds": 2.576070250999919,
+        "completed_success_rps": 65.4
+      },
+      {
+        "burst_window_start_seconds": 65,
+        "success_p99_seconds": 1.1590707919999659,
+        "completed_success_rps": 72.4
+      },
+      {
+        "burst_window_start_seconds": 70,
+        "success_p99_seconds": 0.4907223330000079,
+        "completed_success_rps": 65.0
+      }
+    ],
+    "basic_checks_pass": true
+  },
+  {
+    "label": "smoke-delay",
+    "readiness_delay": 20,
+    "expected_requests": 5625,
+    "recorded_requests": 5625,
+    "scheduler_p99_lag_seconds": 0.006205558776855469,
+    "initial_pods": [
+      "readiness-app-687d656f54-65bz2",
+      "readiness-app-687d656f54-wz5g9"
+    ],
+    "hpa_cpu_samples": 52,
+    "snapshot_errors": 0,
+    "peak_desired_replicas": 6,
+    "warm_success_p99_seconds": 0.022057291000010082,
+    "first_scale_out_seconds": 35.3989531993866,
+    "first_new_endpoint_seconds": 56.08801627159119,
+    "first_new_pod_start_to_ready_seconds": 21.0,
+    "burst_status_counts": {
+      "200": 2249,
+      "timeout": 2626
+    },
+    "burst_success_p99_seconds": 3.939938751999989,
+    "recovery_seconds": null,
+    "windows": [
+      {
+        "burst_window_start_seconds": 0,
+        "success_p99_seconds": 3.8730505019999555,
+        "completed_success_rps": 26.2
+      },
+      {
+        "burst_window_start_seconds": 5,
+        "success_p99_seconds": 3.939938751999989,
+        "completed_success_rps": 29.0
+      },
+      {
+        "burst_window_start_seconds": 10,
+        "success_p99_seconds": 3.8463553769998953,
+        "completed_success_rps": 24.0
+      },
+      {
+        "burst_window_start_seconds": 15,
+        "success_p99_seconds": 3.968975377000106,
+        "completed_success_rps": 23.6
+      },
+      {
+        "burst_window_start_seconds": 20,
+        "success_p99_seconds": 3.8489465850000215,
+        "completed_success_rps": 24.0
+      },
+      {
+        "burst_window_start_seconds": 25,
+        "success_p99_seconds": 3.9564124180000135,
+        "completed_success_rps": 24.2
+      },
+      {
+        "burst_window_start_seconds": 30,
+        "success_p99_seconds": 3.85218733399995,
+        "completed_success_rps": 20.8
+      },
+      {
+        "burst_window_start_seconds": 35,
+        "success_p99_seconds": 3.980778918999931,
+        "completed_success_rps": 18.6
+      },
+      {
+        "burst_window_start_seconds": 40,
+        "success_p99_seconds": 3.967435251999973,
+        "completed_success_rps": 22.6
+      },
+      {
+        "burst_window_start_seconds": 45,
+        "success_p99_seconds": 3.840228710999895,
+        "completed_success_rps": 21.8
+      },
+      {
+        "burst_window_start_seconds": 50,
+        "success_p99_seconds": 3.9699009610000076,
+        "completed_success_rps": 23.0
+      },
+      {
+        "burst_window_start_seconds": 55,
+        "success_p99_seconds": 3.871939418000011,
+        "completed_success_rps": 43.0
+      },
+      {
+        "burst_window_start_seconds": 60,
+        "success_p99_seconds": 3.9783568760000207,
+        "completed_success_rps": 43.4
+      },
+      {
+        "burst_window_start_seconds": 65,
+        "success_p99_seconds": 3.9683732940000027,
+        "completed_success_rps": 44.6
+      },
+      {
+        "burst_window_start_seconds": 70,
+        "success_p99_seconds": 3.925903002000041,
+        "completed_success_rps": 46.2
+      }
+    ],
+    "basic_checks_pass": true
+  }
+]

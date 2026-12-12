@@ -1,0 +1,382 @@
+{
+  "trials": [
+    {
+      "trial": "01-00s",
+      "delay": 0,
+      "request_count": 3000,
+      "primary_count": 1200,
+      "primary_on_time": 0.65,
+      "pre_scale_on_time": 0.04666666666666667,
+      "late_on_time": 0.995,
+      "burst_on_time": 0.6673333333333333,
+      "burst_success": 0.8933333333333333,
+      "burst_statuses": {
+        "200": 2680,
+        "timeout": 320
+      },
+      "scale_sent_s": 15.01087160000003,
+      "scale_ack_s": 15.018219724999994,
+      "first_new_reply_after_scale_s": 4.23655204399995,
+      "dispatch_p99_s": 0.00872379700001602,
+      "warm_on_time": 1.0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "original_pod_unready_samples": 0,
+      "original_pod_probe_events": {},
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.004046916961669922,
+          0.05756211280822754
+        ],
+        [
+          -0.004313230514526367,
+          0.06558680534362793
+        ]
+      ],
+      "new_pods": [
+        {
+          "pod": "work-6d96b8c5bf-gx7rv",
+          "container_started_s": 14.603952407836914,
+          "ready_s": 18.603952407836914,
+          "work_socket_listening_s": 16.066580267000006,
+          "endpoint_poll_s": [
+            18.985729217529297,
+            19.045963287353516
+          ],
+          "first_reply_s": 19.24742364399998
+        },
+        {
+          "pod": "work-6d96b8c5bf-gxz9f",
+          "container_started_s": 14.603952407836914,
+          "ready_s": 18.603952407836914,
+          "work_socket_listening_s": 16.027491059,
+          "endpoint_poll_s": [
+            18.985729217529297,
+            19.045963287353516
+          ],
+          "first_reply_s": 20.07248076899998
+        }
+      ]
+    },
+    {
+      "trial": "01-20s",
+      "delay": 20,
+      "request_count": 3000,
+      "primary_count": 1200,
+      "primary_on_time": 0.12416666666666666,
+      "pre_scale_on_time": 0.04666666666666667,
+      "late_on_time": 0.805,
+      "burst_on_time": 0.381,
+      "burst_success": 0.588,
+      "burst_statuses": {
+        "200": 1764,
+        "timeout": 1236
+      },
+      "scale_sent_s": 15.005752432999998,
+      "scale_ack_s": 15.014085475000002,
+      "first_new_reply_after_scale_s": 21.99146275999999,
+      "dispatch_p99_s": 0.006565353000041796,
+      "warm_on_time": 1.0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "original_pod_unready_samples": 0,
+      "original_pod_probe_events": {},
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.0043239593505859375,
+          0.05954289436340332
+        ],
+        [
+          -0.003896474838256836,
+          0.06786155700683594
+        ]
+      ],
+      "new_pods": [
+        {
+          "pod": "work-65b69cb45f-dgd5l",
+          "container_started_s": 15.245270729064941,
+          "ready_s": 36.24527072906494,
+          "work_socket_listening_s": 16.015015224999956,
+          "endpoint_poll_s": [
+            37.176750898361206,
+            37.23514771461487
+          ],
+          "first_reply_s": 38.047534735
+        },
+        {
+          "pod": "work-65b69cb45f-qp2fz",
+          "container_started_s": 15.245270729064941,
+          "ready_s": 36.24527072906494,
+          "work_socket_listening_s": 16.01944047500001,
+          "endpoint_poll_s": [
+            37.176750898361206,
+            37.23514771461487
+          ],
+          "first_reply_s": 36.99721519299999
+        }
+      ]
+    },
+    {
+      "trial": "02-00s",
+      "delay": 0,
+      "request_count": 3000,
+      "primary_count": 1200,
+      "primary_on_time": 0.7041666666666667,
+      "pre_scale_on_time": 0.03166666666666667,
+      "late_on_time": 0.9916666666666667,
+      "burst_on_time": 0.6846666666666666,
+      "burst_success": 0.8723333333333333,
+      "burst_statuses": {
+        "200": 2617,
+        "timeout": 383
+      },
+      "scale_sent_s": 15.004466849999972,
+      "scale_ack_s": 15.013345350000009,
+      "first_new_reply_after_scale_s": 3.992742501999942,
+      "dispatch_p99_s": 0.011187343999949917,
+      "warm_on_time": 1.0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "original_pod_unready_samples": 0,
+      "original_pod_probe_events": {},
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.00453639030456543,
+          0.058217525482177734
+        ],
+        [
+          -0.0038666725158691406,
+          0.06328630447387695
+        ]
+      ],
+      "new_pods": [
+        {
+          "pod": "work-6d96b8c5bf-j9z2j",
+          "container_started_s": 14.87510371208191,
+          "ready_s": 18.87510371208191,
+          "work_socket_listening_s": 16.04409068399991,
+          "endpoint_poll_s": [
+            19.068951845169067,
+            19.12588882446289
+          ],
+          "first_reply_s": 20.046942893999926
+        },
+        {
+          "pod": "work-6d96b8c5bf-sgsmg",
+          "container_started_s": 14.87510371208191,
+          "ready_s": 18.87510371208191,
+          "work_socket_listening_s": 16.039828766999904,
+          "endpoint_poll_s": [
+            19.068951845169067,
+            19.12588882446289
+          ],
+          "first_reply_s": 18.997209351999913
+        }
+      ]
+    },
+    {
+      "trial": "02-20s",
+      "delay": 20,
+      "request_count": 3000,
+      "primary_count": 1200,
+      "primary_on_time": 0.1325,
+      "pre_scale_on_time": 0.095,
+      "late_on_time": 0.8333333333333334,
+      "burst_on_time": 0.4053333333333333,
+      "burst_success": 0.6136666666666667,
+      "burst_statuses": {
+        "200": 1841,
+        "timeout": 1159
+      },
+      "scale_sent_s": 15.004120016999991,
+      "scale_ack_s": 15.011852017000024,
+      "first_new_reply_after_scale_s": 22.018059926999968,
+      "dispatch_p99_s": 0.007576127999982418,
+      "warm_on_time": 1.0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "original_pod_unready_samples": 0,
+      "original_pod_probe_events": {},
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.004850625991821289,
+          0.06088829040527344
+        ],
+        [
+          -0.004054069519042969,
+          0.06647205352783203
+        ]
+      ],
+      "new_pods": [
+        {
+          "pod": "work-65b69cb45f-dk265",
+          "container_started_s": 14.538654327392578,
+          "ready_s": 36.53865432739258,
+          "work_socket_listening_s": 15.998835141999962,
+          "endpoint_poll_s": [
+            37.15639328956604,
+            37.21534037590027
+          ],
+          "first_reply_s": 37.02217994399996
+        },
+        {
+          "pod": "work-65b69cb45f-xkkqb",
+          "container_started_s": 14.538654327392578,
+          "ready_s": 36.53865432739258,
+          "work_socket_listening_s": 15.999666641999966,
+          "endpoint_poll_s": [
+            37.15639328956604,
+            37.21534037590027
+          ],
+          "first_reply_s": 38.248428569
+        }
+      ]
+    },
+    {
+      "trial": "03-20s",
+      "delay": 20,
+      "request_count": 3000,
+      "primary_count": 1200,
+      "primary_on_time": 0.135,
+      "pre_scale_on_time": 0.05,
+      "late_on_time": 0.7691666666666667,
+      "burst_on_time": 0.37166666666666665,
+      "burst_success": 0.6213333333333333,
+      "burst_statuses": {
+        "200": 1864,
+        "timeout": 1136
+      },
+      "scale_sent_s": 15.004626933000054,
+      "scale_ack_s": 15.012758766000047,
+      "first_new_reply_after_scale_s": 22.017560842999956,
+      "dispatch_p99_s": 0.006269547000101738,
+      "warm_on_time": 1.0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "original_pod_unready_samples": 0,
+      "original_pod_probe_events": {},
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.004868030548095703,
+          0.062957763671875
+        ],
+        [
+          -0.003797769546508789,
+          0.051015377044677734
+        ]
+      ],
+      "new_pods": [
+        {
+          "pod": "work-65b69cb45f-5lfkp",
+          "container_started_s": 15.147695302963257,
+          "ready_s": 36.14769530296326,
+          "work_socket_listening_s": 15.985545725000065,
+          "endpoint_poll_s": [
+            37.23436236381531,
+            37.28823924064636
+          ],
+          "first_reply_s": 38.02212090100011
+        },
+        {
+          "pod": "work-65b69cb45f-ftznm",
+          "container_started_s": 15.147695302963257,
+          "ready_s": 36.14769530296326,
+          "work_socket_listening_s": 16.02803376700001,
+          "endpoint_poll_s": [
+            37.23436236381531,
+            37.28823924064636
+          ],
+          "first_reply_s": 37.02218777600001
+        }
+      ]
+    },
+    {
+      "trial": "03-00s",
+      "delay": 0,
+      "request_count": 3000,
+      "primary_count": 1200,
+      "primary_on_time": 0.6783333333333333,
+      "pre_scale_on_time": 0.043333333333333335,
+      "late_on_time": 0.9991666666666666,
+      "burst_on_time": 0.6796666666666666,
+      "burst_success": 0.8826666666666667,
+      "burst_statuses": {
+        "200": 2648,
+        "timeout": 352
+      },
+      "scale_sent_s": 15.004914433000067,
+      "scale_ack_s": 15.014601516000084,
+      "first_new_reply_after_scale_s": 3.9419930439999007,
+      "dispatch_p99_s": 0.009807908999846404,
+      "warm_on_time": 1.0,
+      "warm_success": 200,
+      "warm_offered": 200,
+      "original_pod_unready_samples": 0,
+      "original_pod_probe_events": {},
+      "load_minus_host_clock_brackets_s": [
+        [
+          -0.0042095184326171875,
+          0.0556635856628418
+        ],
+        [
+          -0.00490880012512207,
+          0.06598806381225586
+        ]
+      ],
+      "new_pods": [
+        {
+          "pod": "work-6d96b8c5bf-54hpz",
+          "container_started_s": 14.785293579101562,
+          "ready_s": 18.785293579101562,
+          "work_socket_listening_s": 15.989479974999995,
+          "endpoint_poll_s": [
+            19.0431866645813,
+            19.10219645500183
+          ],
+          "first_reply_s": 19.996419226999933
+        },
+        {
+          "pod": "work-6d96b8c5bf-g5h4b",
+          "container_started_s": 14.785293579101562,
+          "ready_s": 18.785293579101562,
+          "work_socket_listening_s": 16.02845447499999,
+          "endpoint_poll_s": [
+            19.0431866645813,
+            19.10219645500183
+          ],
+          "first_reply_s": 18.946907476999968
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "normal_trial": "01-00s",
+      "delayed_trial": "01-20s",
+      "primary_delta_pp": -52.583333333333336,
+      "burst_delta_pp": -28.633333333333333,
+      "scale_send_separation_ms": 5.119167000032121,
+      "first_new_reply_delta_s": 17.75491071600004
+    },
+    {
+      "pair": 2,
+      "normal_trial": "02-00s",
+      "delayed_trial": "02-20s",
+      "primary_delta_pp": -57.16666666666668,
+      "burst_delta_pp": -27.933333333333334,
+      "scale_send_separation_ms": 0.34683299998050643,
+      "first_new_reply_delta_s": 18.025317425000026
+    },
+    {
+      "pair": 3,
+      "normal_trial": "03-00s",
+      "delayed_trial": "03-20s",
+      "primary_delta_pp": -54.333333333333336,
+      "burst_delta_pp": -30.8,
+      "scale_send_separation_ms": 0.2875000000130967,
+      "first_new_reply_delta_s": 18.075567799000055
+    }
+  ],
+  "median_primary_delta_pp": -54.333333333333336
+}

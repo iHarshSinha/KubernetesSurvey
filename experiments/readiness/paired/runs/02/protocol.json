@@ -1,0 +1,65 @@
+{
+  "schedule": [
+    {
+      "pair": 1,
+      "delay": 0,
+      "label": "01-00s"
+    },
+    {
+      "pair": 1,
+      "delay": 20,
+      "label": "01-20s"
+    },
+    {
+      "pair": 2,
+      "delay": 0,
+      "label": "02-00s"
+    },
+    {
+      "pair": 2,
+      "delay": 20,
+      "label": "02-20s"
+    },
+    {
+      "pair": 3,
+      "delay": 20,
+      "label": "03-20s"
+    },
+    {
+      "pair": 3,
+      "delay": 0,
+      "label": "03-00s"
+    }
+  ],
+  "random_seed": 18107,
+  "scale_at_s": 15,
+  "initial_replicas": 2,
+  "target_replicas": 4,
+  "warm_seconds": 20,
+  "burst_rate": 40,
+  "burst_seconds": 75,
+  "deadline_s": 0.25,
+  "primary_window_after_target_s": 30,
+  "calibration": {
+    "2": {
+      "warm_on_time": 1.0,
+      "burst_on_time": 0.021,
+      "tail_on_time": 0.0,
+      "warm_success": 120,
+      "warm_offered": 120,
+      "state_samples": 58,
+      "state_errors": 0,
+      "dispatch_p99_s": 0.006654969999999594
+    },
+    "4": {
+      "warm_on_time": 1.0,
+      "burst_on_time": 0.999,
+      "tail_on_time": 0.9983333333333333,
+      "warm_success": 120,
+      "warm_offered": 120,
+      "state_samples": 54,
+      "state_errors": 0,
+      "dispatch_p99_s": 0.009618886999987808
+    }
+  }
+}

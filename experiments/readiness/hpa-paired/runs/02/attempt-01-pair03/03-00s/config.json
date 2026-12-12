@@ -1,0 +1,25 @@
+{
+  "delay": 0,
+  "initial_pods": [
+    "work-6d96b8c5bf-ls5pr",
+    "work-6d96b8c5bf-x66pm"
+  ],
+  "phases": [
+    [
+      "warm",
+      20,
+      10
+    ],
+    [
+      "burst",
+      75,
+      40
+    ],
+    [
+      "cool",
+      5,
+      10
+    ]
+  ],
+  "scale_at": null
+}

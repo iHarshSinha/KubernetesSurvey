@@ -1,0 +1,88 @@
+{
+  "schedule": [
+    {
+      "pair": 1,
+      "delay": 0,
+      "label": "01-00s"
+    },
+    {
+      "pair": 1,
+      "delay": 20,
+      "label": "01-20s"
+    },
+    {
+      "pair": 2,
+      "delay": 0,
+      "label": "02-00s"
+    },
+    {
+      "pair": 2,
+      "delay": 20,
+      "label": "02-20s"
+    },
+    {
+      "pair": 3,
+      "delay": 20,
+      "label": "03-20s"
+    },
+    {
+      "pair": 3,
+      "delay": 0,
+      "label": "03-00s"
+    }
+  ],
+  "source_order": "paired/runs/02/protocol.json",
+  "phases": [
+    [
+      "warm",
+      20,
+      10
+    ],
+    [
+      "burst",
+      75,
+      40
+    ],
+    [
+      "cool",
+      5,
+      10
+    ]
+  ],
+  "deadline_s": 0.25,
+  "hpa_spec": {
+    "scaleTargetRef": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "work"
+    },
+    "minReplicas": 2,
+    "maxReplicas": 8,
+    "metrics": [
+      {
+        "type": "Resource",
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "type": "Utilization",
+            "averageUtilization": 65
+          }
+        }
+      }
+    ]
+  },
+  "primary_window_s": [
+    0,
+    75
+  ],
+  "fixed_comparison_window_s": [
+    15,
+    45
+  ],
+  "recovery": {
+    "window_s": 5,
+    "required_on_time_share": 0.95,
+    "consecutive_windows": 2
+  },
+  "warm_up_criterion": "report all outcomes, even warm failures, non-scaling or censored recovery"
+}

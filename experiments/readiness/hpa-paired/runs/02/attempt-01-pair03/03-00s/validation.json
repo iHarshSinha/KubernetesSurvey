@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "expected_trace": true,
+    "no_scripted_scale": true,
+    "hpa_config_and_cpu": true,
+    "continuous_snapshots": true,
+    "backlog_verified": true,
+    "p99_dispatch_lag_at_most_50ms": false
+  },
+  "dispatch_p99_s": 0.08956682199993793,
+  "warm_success": 200,
+  "warm_offered": 200,
+  "warm_on_time": 1.0,
+  "burst_on_time": 0.38433333333333336,
+  "recorded_status": {
+    "200": 1941,
+    "timeout": 1059
+  },
+  "peak_hpa_desired": 6
+}
