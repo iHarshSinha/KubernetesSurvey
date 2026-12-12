@@ -1,16 +1,16 @@
 # Paired stock CPU HPA experiment
 
-All six runs completed and passed the instrumentation checks. For the 75-second burst, the median on-time share was **32.2%** with normal readiness and **17.8%** with the 20-second gate. The median within-pair change was **-14.1 percentage points** (delayed minus normal).
+All six runs completed and passed the instrumentation checks. For the 75-second burst, the median on-time share was **32.2%** with normal readiness and **17.8%** with the 20-second gate. The median within-pair drop was **14.1 percentage points** (normal minus delayed), as in the [paired differences CSV](../../../tables/paired-differences.csv). The archived machine-readable summary preserves its original, labeled sign convention.
 
 ## On-time success and recovery
 
 A request counts as on time if it receives HTTP 200 within 250 ms of its scheduled arrival. The denominator is all offered requests, including failures and slow responses. The primary metric spans the entire burst, which has 3,000 offered requests per trial. Recovery is the end of the second consecutive five-second burst window in which at least 190 of 200 offered requests met the deadline.
 
-| Pair | Normal full burst | Delayed full burst | Change | Normal recovery (s) | Delayed recovery (s) |
+| Pair | Normal full burst | Delayed full burst | Drop (normal minus delayed) | Normal recovery (s) | Delayed recovery (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 32.2% | 18.2% | -14.1 pp | 75.0 | — |
-| 2 | 28.8% | 17.8% | -11.0 pp | — | — |
-| 3 | 45.0% | 10.7% | -34.3 pp | 60.0 | — |
+| 1 | 32.2% | 18.2% | 14.1 pp | 75.0 | — |
+| 2 | 28.8% | 17.8% | 11.0 pp | — | — |
+| 3 | 45.0% | 10.7% | 34.3 pp | 60.0 | — |
 
 A dash denotes recovery unobserved within the 75-second burst. A value of 75 means the last two windows met the criterion. The machine-readable summary also includes the fixed 15–45 second comparison window from the scripted experiment. With HPA enabled, that window can include time before the controller's first scale action.
 
@@ -18,7 +18,7 @@ A dash denotes recovery unobserved within the 75-second burst. A value of 75 mea
 
 Times are relative to scheduled burst onset. The first HPA increase is the controller's recorded `lastScaleTime` from the first poll whose desired target exceeded two. Pod Ready timestamps come from Kubernetes conditions. Endpoint times use the end of the first query that observed an additional ready endpoint. First new HTTP 200 is the earliest completed burst response identified as coming from a new pod.
 
-| Trial | HPA first scale (s) | First desired count | Peak desired in burst | First new Pod Ready (s) | First extra ready endpoint observed (s) | First new HTTP 200 (s) |
+| Trial | HPA first scale (s) | First observed desired above two | Highest observed desired | First new Pod Ready (s) | First extra ready endpoint observed (s) | First new HTTP 200 (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 01-00s | 37.1 | 4 | 4 | 41.1 | 41.8 | 41.4 |
 | 01-20s | 22.6 | 3 | 4 | 43.6 | 44.3 | 44.4 |
@@ -50,4 +50,11 @@ See the [protocol](runs/02/protocol.json), [environment](runs/02/environment.jso
 
 ```sh
 python3 experiments/readiness/hpa-paired/analyze.py experiments/readiness/hpa-paired/runs/02
+```
+
+For a fresh run, see the [cluster setup, preflight, retry, and cleanup instructions](../../../README.md#run-fresh-paired-trials). From the repository root:
+
+```sh
+python3 run_paper.py hpa --preflight-only
+python3 run_paper.py hpa /tmp/readiness-hpa-repeat
 ```

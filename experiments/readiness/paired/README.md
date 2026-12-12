@@ -4,13 +4,13 @@ All six trials completed and passed the instrumentation checks. With HPA absent,
 
 ## Measured results
 
-The primary window covers burst seconds 15 through 45, with 1,200 offered requests per trial. The full burst has 3,000 offered requests per trial. The pair differences use delayed minus normal.
+The primary window covers burst seconds 15 through 45, with 1,200 offered requests per trial. The full burst has 3,000 offered requests per trial. The percentage-point drops below use normal minus delayed, as in the [paired differences CSV](../../../tables/paired-differences.csv). The archived machine-readable summary preserves its original, labeled sign convention.
 
-| Pair | Normal on time, primary | Delayed on time, primary | Difference | Difference, full burst | First new reply later with gate |
+| Pair | Normal on time, primary | Delayed on time, primary | Primary drop (normal minus delayed) | Full-burst drop (normal minus delayed) | First new reply later with gate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 65.0% | 12.4% | -52.6 pp | -28.6 pp | +17.75 s |
-| 2 | 70.4% | 13.2% | -57.2 pp | -27.9 pp | +18.03 s |
-| 3 | 67.8% | 13.5% | -54.3 pp | -30.8 pp | +18.08 s |
+| 1 | 65.0% | 12.4% | 52.6 pp | 28.6 pp | +17.75 s |
+| 2 | 70.4% | 13.2% | 57.2 pp | 27.9 pp | +18.03 s |
+| 3 | 67.8% | 13.5% | 54.3 pp | 30.8 pp | +18.08 s |
 
 The full-burst median on-time shares were **68.0%** for normal readiness and **38.1%** with the gate. In the final 30 seconds of the burst, the within-condition shares were 99.2%–99.9% for normal readiness and 76.9%–83.3% with the gate.
 
@@ -50,8 +50,8 @@ python3 experiments/readiness/paired/analyze.py experiments/readiness/paired/run
 shasum -a 256 -c experiments/readiness/reanalysis/original-files.sha256
 ```
 
-A fresh experiment requires the dedicated `hpa-readiness` Minikube context and an unused output directory:
+For cluster setup, preflight, and cleanup, see [Run fresh paired trials](../../../README.md#run-fresh-paired-trials). Launch the 40 requests/s scripted suite from the repository root:
 
 ```sh
-python3 -u experiments/readiness/paired/run.py experiments/readiness/paired/runs/repeat --rate 40
+python3 run_paper.py scripted /tmp/readiness-scripted-repeat
 ```

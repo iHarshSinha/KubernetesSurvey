@@ -1,6 +1,6 @@
 # Reproducibility supplement, version 2
 
-This directory accompanies *From Scale-Out Decisions to Usable Capacity in Cloud-Native Microservices*. It contains the [manuscript snapshot](manuscript/main.pdf), the evidence behind the survey, the experiment harnesses, and the records for the exploratory and paired experiments. Published papers are linked in the survey notes.
+This directory accompanies *From Scale-Out Decisions to Usable Capacity in Cloud-Native Microservices*. It contains the [manuscript snapshot](manuscript/main.pdf), the evidence behind the survey, the experiment harnesses, and the records for the exploratory and paired experiments. Published papers are linked in the survey notes. The paper's [immutable evidence snapshot](https://github.com/iHarshSinha/KubernetesSurvey/tree/30b553e02aed8401ccccf3fd02db293e53d171e3) identifies the public commit containing the data, tables, and analysis used for the reported results. The manuscript and instructions on this branch may contain later editorial or documentation updates.
 
 ## Rebuild the results
 
@@ -20,13 +20,27 @@ python3 reproduce.py --figure
 
 The figure was tested with Matplotlib 3.10.9 and NumPy 2.4.4. Different font or PDF libraries can produce different PDF bytes.
 
+## Build the manuscript
+
+Build [the LaTeX source](manuscript/main.tex) with the included `references.bib` and `paired-readiness.pdf`. For a TeX Live installation, use XeLaTeX and BibTeX with IEEEtran, TeX Gyre Termes, and the packages used by the source (`iftex`, `fontspec`, `cite`, `graphicx`, `booktabs`, `tabularx`, `url`, `hyperref`, and `etoolbox`).
+
+```sh
+cd manuscript
+xelatex -halt-on-error main.tex
+bibtex main
+xelatex -halt-on-error main.tex
+xelatex -halt-on-error main.tex
+```
+
+Alternatively, from `manuscript/`, run `tectonic main.tex`. A first Tectonic build may need network access for its TeX bundle. Either command sequence writes `main.pdf`. To preserve the checked-in PDF and keep the original file checksums valid, build in a temporary directory containing copies of the three input files.
+
 ## Find the tables and counts
 
 | Output | What it contains |
 | --- | --- |
 | [Table III](tables/table-iii-pilot.csv) | Warm-up and burst denominators, actual timeouts and HTTP 200 counts, and all three pilot recovery calculations. |
 | [Table IV](tables/table-iv-on-time-success.csv) | The three normal/delayed pairs for the scripted primary window, the full scripted burst, and the full HPA burst. |
-| [Table V](tables/table-v-milestones.csv) | The 12 retained trials' action times, first and peak desired counts, first Ready pod, endpoint observation, first HTTP 200 from a new pod, and reported HPA recovery. |
+| [Table V](tables/table-v-milestones.csv) | The 12 retained trials' action times, first and peak observed HPA desired counts, first Ready pod, endpoint observation, first HTTP 200 from a new pod, and reported HPA recovery. |
 | [Exact request counts](tables/request-counts.csv) | Offered, on-time, and missed-deadline request counts for each reported comparison window. |
 | [Paired differences](tables/paired-differences.csv) | Normal minus delayed on-time counts and percentage-point drops before rounding. HPA pair 1 records 967 and 545 on-time replies out of 3,000 requests per trial. |
 | [Endpoint query intervals](tables/endpoint-poll-intervals.csv) | Start and end times of the last negative and first positive queries, their line numbers in each trial's `state.jsonl`, and the new ready pod names. |
@@ -50,4 +64,49 @@ The original pilot's [environment record](experiments/readiness/measured/environ
 
 The measured trial directories contain request timestamps and status codes, pod IDs, Kubernetes records, and validation output where recorded. The paired analyzers select the retained trials from their protocol files. The archive also preserves the original smoke runs, incomplete pilot attempts, and the initial paired HPA setup that stopped before request collection when Metrics Server was set to 60 seconds. The measured HPA runs used 15 seconds.
 
-The named manuscript and local cluster identifiers are part of the archived record. The reproduction command reads saved files. The archived experiment runners require a dedicated Minikube profile and create experiment resources.
+## Run fresh paired trials
+
+The archived-data rebuild above is the shortest way to verify the reported results. A fresh run produces new measurements. Use Python 3.11 or later, Docker, Minikube and kubectl. Run only on a dedicated, disposable profile named `hpa-readiness`. The recorded configuration used Kubernetes v1.37.0 with four CPUs and 5 GiB RAM.
+
+```sh
+minikube start -p hpa-readiness --driver=docker \
+  --kubernetes-version=v1.37.0 --cpus=4 --memory=5368709120b --keep-context
+```
+
+For the scripted experiment, run the following from the repository root. The entry point passes **40 requests/s** to the archived runner. That runner retains the historical 50 requests/s CLI default used for calibration.
+
+```sh
+python3 run_paper.py scripted /tmp/readiness-scripted-repeat
+```
+
+Allow the scripted suite to finish before running the HPA suite, so they do not compete for cluster resources.
+
+For HPA, enable Metrics Server on that profile and inspect its deployment:
+
+```sh
+minikube -p hpa-readiness addons enable metrics-server
+kubectl --context hpa-readiness -n kube-system edit deployment/metrics-server
+```
+
+In the Metrics Server container arguments, set `--metric-resolution=15s`, replacing any other value while preserving the other arguments. If a Minikube restart restores a different value, set it again. Wait for the updated deployment and check that the Metrics API returns node data:
+
+```sh
+kubectl --context hpa-readiness -n kube-system rollout status deployment/metrics-server --timeout=120s
+kubectl --context hpa-readiness top nodes
+python3 run_paper.py hpa --preflight-only
+python3 run_paper.py hpa /tmp/readiness-hpa-repeat
+```
+
+The entry point verifies the Docker node limits and Kubernetes version before starting either suite. For HPA it also checks the Metrics Server argument before calling the archived runner. Each run requires an unused output directory. The HPA runner reads its trial order, burst, and original harness checksums from the archived scripted run.
+
+If a fresh HPA trial fails validation, keep its output and record the failed check. After diagnosing the failure, rerun the full suite into a new directory with `python3 run_paper.py hpa /tmp/readiness-hpa-retry`. Use the six trials from one successful suite for a fresh result. The published archive documents a separate paired retry: the first pair-3 attempt is preserved, and both conditions were repeated in the original order (delayed, then normal). See the [retry record](experiments/readiness/hpa-paired/runs/02/retry.json).
+
+For cleanup, read the namespace from the run's `environment.json`. If the run stopped before writing it, locate the namespace for that run with the first command below. Replace `<run-namespace>` with the exact namespace you confirmed, then delete only that namespace. Stopping the dedicated profile is optional.
+
+```sh
+kubectl --context hpa-readiness get namespaces
+kubectl --context hpa-readiness delete namespace '<run-namespace>'
+minikube stop -p hpa-readiness
+```
+
+The named manuscript and local cluster identifiers are part of the archived record.

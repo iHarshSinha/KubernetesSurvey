@@ -55,7 +55,7 @@ b.thangaraju@iiitb.ac.in}
 \maketitle
 
 \begin{abstract}
-We measured how a 20-s readiness delay affected request deadlines during scale-out on one Kubernetes node. We also reviewed ten autoscaling studies to see which stages of scale-out they measured and how they counted latency violations. Each of the two experiments used three pairs of trials and a 75-s burst at 40 requests/s. We counted a request as on time if it returned HTTP 200 within 250~ms of its scheduled arrival. In the scripted experiment, both trials in each pair scaled from two to four replicas at the same scheduled time. With the delay, the first successful reply from a new pod came a median of 18.0~s later, and on-time success fell by a median of 54.3 percentage points in the 30~s after the scheduled scale-out. With the stock CPU-based Horizontal Pod Autoscaler, on-time success was lower in the delayed trial of every pair. The median difference over the full burst was 14.1 percentage points. Two of the three normal HPA trials recovered. None of the delayed trials reached two consecutive five-second windows with at least 95\% on-time success. The controller varied its scale-out timing and replica counts, and the results apply to the tested synthetic workload.
+We measured how a 20-s readiness delay affected request deadlines during scale-out on one Kubernetes node. We also reviewed ten autoscaling studies to see which stages of scale-out they measured and how they counted latency violations. Each experiment used three pairs of trials and a 75-s burst at 40 requests/s. A request was on time if it returned HTTP 200 within 250~ms of its scheduled arrival. In the scripted experiment, both trials in each pair requested a change from two to four replicas at the same scheduled time. With delayed readiness, the first successful reply from a new pod arrived a median of 18.0~s later. On-time success fell by a median of 54.3 percentage points in the 30~s after the scheduled scale-out. With the stock CPU-based Horizontal Pod Autoscaler (HPA), the delayed trials had a median paired drop of 14.1 percentage points in on-time success over the full 75-s burst. Within the burst, two of three normal HPA trials met the recovery criterion of at least 95\% on-time success in two consecutive five-second windows. No delayed trial met it. HPA scale timing and observed replica counts varied across trials. These results describe the tested synthetic workload.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -69,7 +69,7 @@ In their preprint, Xu et al. group microservice autoscalers by infrastructure, a
 
 Zhou et al. compare schedulers under the Horizontal Pod Autoscaler (HPA), tracking desired replicas, Ready pods, and recovery against 99th-percentile (p99) latency and error-rate targets \cite[Secs.~5.2.2, 5.3.2]{zhou2026rapidscheduling}. Huang's InferScale preprint tests CPU and external-metric HPA during an inference burst with a 45-s startup delay \cite[Sec.~II-B]{huang2026inferscale}.
 
-In our main experiment, we request a scale-out from two to four replicas at burst second 15, with and without a 20-s readiness gate. We record Pod Ready, the first observed ready endpoint and the first successful reply from an added pod. We also count the share of offered requests that meet the deadline. A second set of pairs uses the same burst with stock CPU HPA choosing when and how much to scale.
+Both experiments use one isolated synthetic HTTP endpoint. In the scripted experiment, we request four replicas from a starting count of two at burst second 15, with and without a 20-s readiness gate. We record Pod Ready, the first observed ready endpoint and the first successful reply from an added pod. We also count the share of offered requests that meet the deadline. A second set of pairs uses the same burst with stock CPU HPA choosing when and how much to scale.
 
 \section{Study Selection and Evidence Extraction}
 \subsection{Search and Screening}
@@ -204,13 +204,13 @@ Each trial started with a fresh deployment of two Ready pods. We ran three pairs
 \subsection{Request Deadlines and Trial Checks}
 An on-time request returned HTTP 200 within 250~ms of its scheduled arrival, including any wait before dispatch. We counted every offered request in the denominator. The primary result uses the 1,200 arrivals from second 15 up to second 45 for the scripted runs and all 3,000 burst arrivals for HPA. For HPA recovery, we scanned five-second windows from burst onset without requiring a prior breach. We recorded the end of the first two consecutive windows with at least 190 of 200 on-time requests in each. We grouped requests by scheduled arrival. Replies after second 75 could still qualify for the final window if they met the deadline. Recovery remained unobserved if no pair qualified.
 
-For scripted scale-out, we logged when the client started the scale request. For HPA, we used the last scale time in the first sample with more than two desired replicas. We took the Pod Ready time from the Ready condition's last transition. The client identified the serving pod from the HTTP response's X-Pod header. We used the earliest completed HTTP 200 from a pod outside the starting set, regardless of the 250~ms deadline.
+For scripted scale-out, we logged when the client started the scale request. For HPA, we used the recorded scale timestamp from the first poll with more than two desired replicas. The peak uses the sampled statuses. We took the Pod Ready time from the Ready condition's last transition. The client identified the serving pod from the HTTP response's X-Pod header. We used the earliest completed HTTP 200 from a pod outside the starting set, regardless of the 250~ms deadline.
 
-The load generator used the ClusterIP Service for the work pods. In its EndpointSlices, we looked for a new pod with the endpoint's ready condition set to true. Table~\ref{tab:paired-timeline} gives the end of the first query that found one. We waited 0.75~s between queries and saved their start and end times. The supplement gives the last negative and first positive query intervals.
+For each HTTP/1.0 request, the client opened a new TCP connection to the ClusterIP Service and read the reply to EOF. We looked for an EndpointSlice entry for a new pod with its ready condition set to true. Table~\ref{tab:paired-timeline} gives the end of the first query that found one. We waited 0.75~s between queries and saved their start and end times. The supplement gives the last negative and first positive query intervals.
 
 The load generator timed replies and scripted scale requests on its monotonic clock. We used a paired wall-clock reading to express burst onset on the observer's clock and subtracted that onset from the query and Kubernetes timestamps. We checked host and load clocks before and after each trial. Kubernetes event times have one-second resolution.
 
-All 200 warm-up requests met the deadline in each of the 12 retained trials. We did not observe a starting pod lose readiness during any measured burst. The largest trial-level p99 for dispatch lag was 11.2~ms in the scripted runs and 6.6~ms in the retained HPA runs. In the first attempt at HPA pair 3, one trial reached 89.6~ms, exceeding the 50-ms limit set before the trials. We kept that attempt in the archive and repeated both conditions in the same order. An HPA run can pass the recording checks even if scale-out or recovery does not occur during the burst.
+In each retained trial, all 200 warm-up requests met the deadline. We observed no starting pod lose readiness during the burst. The largest dispatch-lag p99 was 11.2~ms for the scripted trials and 6.6~ms for the retained HPA trials. The first attempt at HPA pair 3 reached 89.6~ms, above the preset 50-ms limit. We archived that attempt and repeated both conditions in the same order. The HPA trial checks allowed runs without scale-out or recovery.
 
 \begin{table}[t]
 \caption{On-time success (\%) in the three pairs per experiment.}
@@ -234,7 +234,7 @@ Pair & 15--45~s & full burst & full burst \\
 \end{table}
 
 \begin{table*}[t]
-\caption{Per-trial milestones in the two paired experiments. All times are relative to scheduled burst onset.}
+\caption{Per-trial milestones from scheduled burst onset. Pod Ready, endpoint, and reply times are selected independently and can refer to different added pods.}
 \label{tab:paired-timeline}
 \centering
 \footnotesize
@@ -260,7 +260,7 @@ HPA & 01-normal & 37.1 & 4 / 4 & 41.1 & 41.8 & 41.4 & 75.0 \\
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\textwidth}{\footnotesize The scripted action uses the patch send timestamp. HPA uses its recorded scale timestamp. Endpoint time is the end of the first query observing an additional ready endpoint. HPA recovery uses the two-window deadline rule. A dash means that no two HPA arrival windows met the recovery rule. The scripted rows report capacity milestones only.}
+\parbox{\textwidth}{\footnotesize The scripted action uses the patch send time. HPA uses the recorded scale timestamp from the first poll with a desired count above two. HPA counts are the first observed above two and the highest observed. Endpoint time is the end of the first positive query. A dash means recovery was unobserved within the HPA burst.}
 \end{table*}
 
 \begin{figure}[t]
@@ -273,19 +273,19 @@ HPA & 01-normal & 37.1 & 4 / 4 & 41.1 & 41.8 & 41.4 & 75.0 \\
 \subsection{Scripted Scale-Out}
 In the 30~s after the scheduled scale-out, the share of requests meeting the deadline fell in every pair with the readiness delay. The median drop was 54.3 percentage points (Table~\ref{tab:paired-trials}). The first successful reply from a new pod arrived around burst second 19 with normal readiness and around second 37 with the delay. Measured from the scale request, the median difference was 18.0~s (Table~\ref{tab:paired-timeline}).
 
-Over the full burst, the median on-time share was 68.0\% with normal readiness and 38.1\% with the delay. In the final 30~s, on-time success ranged from 99.2 to 99.9\% in normal trials and from 76.9 to 83.3\% in delayed trials. The delayed trials continued missing more deadlines after the new pods began replying. We requested the same count at the same scheduled time in both conditions, which lets us examine the delay after the scale action.
+Over the full 75-s scripted burst, the median paired drop was 28.6 percentage points. The median on-time share was 68.0\% with normal readiness and 38.1\% with the delay. In the final 30~s, on-time success ranged from 99.2 to 99.9\% in normal trials and from 76.9 to 83.3\% in delayed trials. The delayed trials continued missing more deadlines after the new pods began replying.
 
 \subsection{Stock CPU HPA}
-With stock CPU HPA, the full-burst on-time share fell in every pair. Pair 1 determines the median drop of 14.1 percentage points. Of 3,000 requests per trial, 967 met the deadline with normal readiness and 545 met it with the delay. HPA first requested three or four replicas, and its highest desired count during a trial was four or five. The first successful reply from a new pod came 3.3 to 4.4~s after the first recorded scale-out with normal readiness. With the delay, it came 21.8 to 22.0~s after that action.
+With stock CPU HPA, the full-burst on-time share fell in every pair. Pair 1 determines the median drop of 14.1 percentage points. Of 3,000 requests per trial, 967 met the deadline with normal readiness and 545 met it with the delay. The first observed desired count above two was three or four. The highest observed desired count was four or five. The first successful reply from a new pod came 3.3 to 4.4~s after the first recorded scale-out with normal readiness. With the delay, it came 21.8 to 22.0~s after that action.
 
-HPA asked for more replicas about 15~s earlier in the delayed trials of the first two pairs, but the first successful reply from a new pod still arrived several seconds later in the delayed trials. In the third pair, HPA scaled the normal trial about 15~s earlier and requested up to five replicas, compared with four in the delayed trial. This pair had the largest gap in on-time success (Tables~\ref{tab:paired-trials} and~\ref{tab:paired-timeline}).
+In pairs 1 and 2, the recorded HPA action was about 15~s earlier in the delayed trial, and the first successful reply from a new pod was still several seconds later. In pair 3, the recorded action was about 15~s earlier in the normal trial. The highest observed desired count was five with normal readiness and four with the delay. Pair 3 had the largest gap in on-time success (Tables~\ref{tab:paired-trials} and~\ref{tab:paired-timeline}).
 
-In the delayed trial of pair 3, a new pod first replied at about 59.7~s. The first query that showed an extra ready endpoint ended at about 60.1~s. The difference includes polling and clock uncertainty. Two normal trials met the recovery rule in windows ending at 60 and 75~s. No pair of windows met the rule in the other normal trial or in any delayed trial.
+In pair 3 with delayed readiness, a new pod first replied at 59.7~s, and the first positive endpoint query ended at 60.1~s. The difference includes polling and clock uncertainty. Two normal trials met the two-window criterion at 60 and 75~s. The third normal trial met 200 of 200 deadlines in its final window after meeting 167 of 200 in the preceding window. None of the delayed trials met the criterion within the burst.
 
 \section{Discussion and Conclusion}
 Under the fixed scale request, delayed readiness postponed the first successful reply from an added pod and reduced on-time success in every pair.
 
-The stock HPA pairs capture the response of the service and controller together. Metric timing and HPA's treatment of missing CPU samples and pods that are still starting can affect scaling \cite{kuberneteshpa}. Our logs show aggregate HPA status, with no record of sample age, effective controller sync settings, or per-pod inputs used in each decision. The observed timing differences therefore remain unexplained. Table~\ref{tab:paired-trials} gives both modes over the full burst, but the modes ran in separate blocks. Comparing the delay's effect across modes would require randomizing the mode as well.
+The stock HPA pairs capture the response of the service and controller together. Metric timing and HPA's treatment of missing CPU samples and pods that are still starting can affect scaling \cite{kuberneteshpa}. The archive records aggregate HPA status. Sample age, effective controller sync settings, and the per-pod CPU inputs used for each decision were unrecorded. Table~\ref{tab:paired-trials} gives both modes over the full burst, but the modes ran in separate blocks. Comparing the delay's effect across modes would require randomizing the mode as well.
 
 \subsection{Limits and Reproduction}
 We tested one synthetic endpoint, one burst pattern, and three pairs per mode on a single node. We exercised the endpoint in isolation. The readiness timer started when the work socket began listening. The gate delays traffic eligibility for a running pod. Image pulls and application initialization fall outside the imposed delay. Running the load generator on the same node as the service could also affect request timing under load. The first attempt at HPA pair 3 exceeded the dispatch-lag limit.
@@ -293,7 +293,7 @@ We tested one synthetic endpoint, one burst pattern, and three pairs per mode on
 Requests in a trial share a deployment and load history. We use them to compute each trial's on-time share, then compare the two trials in each pair. Each mode yields three paired differences.
 
 The reproducibility supplement includes the screening log, evidence matrix, protocols, raw logs, and analysis scripts. The README gives commands to verify the files and rebuild the results and Figure~\ref{fig:paired-readiness} without Kubernetes.
-\par\noindent\href{https://github.com/iHarshSinha/KubernetesSurvey}{\nolinkurl{github.com/iHarshSinha/KubernetesSurvey}}
+\par\noindent\href{https://github.com/iHarshSinha/KubernetesSurvey/tree/30b553e02aed8401ccccf3fd02db293e53d171e3}{Evidence snapshot (commit 30b553e)}. \href{https://github.com/iHarshSinha/KubernetesSurvey#rebuild-the-results}{Reproduction guide}.
 
 \par\medskip
 \section*{Acknowledgment}
