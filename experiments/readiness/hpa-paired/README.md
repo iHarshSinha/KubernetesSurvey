@@ -40,6 +40,8 @@ This is the HPA follow-up to the [scripted paired experiment](../paired/README.m
 
 The controller can choose different action times and replica counts. The within-pair outcome estimates therefore describe the readiness conditions with the controller in the loop on this tested workload. The scripted comparison establishes the effect under a fixed scale action and was run separately. There are three pairs on one node and no inference about other workloads.
 
+The archived HPA objects report aggregate utilization, replica counts, conditions, and scale timestamps. The environment file records the Metrics Server resolution. The archive lacks per-pod CPU sample timestamps and values, the effective controller-manager sync settings, and the exact inputs used at each reconciliation. These records establish scale actions and request outcomes. They cannot determine whether sampling timing or the handling of missing and not-yet-ready pod metrics explains the differences across trials. [Kubernetes HPA algorithm](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#algorithm-details)
+
 Minikube reset Metrics Server to 60 seconds on startup. The runner stopped during preflight before any request measurement at that resolution. The complete run used 15 seconds, matching the original HPA pilot.
 
 The first attempt at pair 3 was archived because the normal trial’s load generator recorded a p99 dispatch lag of 89.6 ms, above the prespecified 50 ms limit. Both conditions were rerun in the same order. The [archived attempt](runs/02/attempt-01-pair03) and [retry record](runs/02/retry.json) preserve the excluded data and reason.
