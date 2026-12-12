@@ -20,6 +20,8 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \usepackage{etoolbox}
 % Use periods after the two front-matter labels.
 \patchcmd{\abstract}{---\relax}{.\enspace}{}{}
@@ -63,11 +65,20 @@ microservices, Kubernetes, autoscaling, readiness, tail latency, performance eva
 \section{Introduction}
 Microservices can be deployed independently \cite{yesterday2017}. During a burst, newly requested replicas take time to become ready, and requests can still miss deadlines once those replicas begin serving. Earlier studies describe how startup, resource contention, and readiness probes affect these stages \cite{keyconsiderations2025,choi2021phpa}.
 
-In their preprint, Xu et al. group microservice autoscalers by infrastructure, architecture, scaling method, objective, and behavior model \cite{taxonomy2026}. Jeong and Jeong review autoscaling techniques and how they are evaluated across cloud-native applications \cite{comprehensive2025}. For ten studies, we recorded the workload, baseline, scaling action, and how the authors counted each outcome. This matters because a reported violation can mean a slow request, a latency measurement above a target, or an entire hour in which a percentile exceeds its target.
+In their preprint, Xu et al. group microservice autoscalers by infrastructure, architecture, scaling method, objective, and behavior model \cite{taxonomy2026}. Jeong and Jeong review cloud-native autoscaling and the environments, datasets, and metrics used to evaluate it \cite{comprehensive2025}. For ten studies, we recorded the workload, baseline, scaling action, and how the authors counted each outcome. PBScaler counts 90th-percentile (p90) latency readings above a target. Autothrottle counts hours with 99th-percentile latency above its target (Table~\ref{tab:controllers}). Our experiments count individual requests that meet a deadline.
 
 Zhou et al. compare schedulers under the Horizontal Pod Autoscaler (HPA), tracking desired replicas, Ready pods, and recovery against 99th-percentile (p99) latency and error-rate targets \cite[Secs.~5.2.2, 5.3.2]{zhou2026rapidscheduling}. Huang's InferScale preprint tests CPU and external-metric HPA during an inference burst with a 45-s startup delay \cite[Sec.~II-B]{huang2026inferscale}.
 
 In our main experiment, we request a scale-out from two to four replicas at burst second 15, with and without a 20-s readiness gate. We record Pod Ready, the first observed ready endpoint and the first successful reply from an added pod. We also count the share of offered requests that meet the deadline. A second set of pairs uses the same burst with stock CPU HPA choosing when and how much to scale.
+
+\section{Study Selection and Evidence Extraction}
+\subsection{Search and Screening}
+We started with eight empirical studies on autoscaling and resource management for interactive microservices. We kept a record of the later search, but the original shortlist has no complete list of candidates. On December 6, 2026, we ran ten queries for work published from January 2020 onward. Two of the queries looked for named papers. We used web searches restricted to ACM Digital Library, USENIX, IEEE Xplore, SPEC/ICPE, and arXiv, as well as open searches for publisher and author copies. The screening log gives the queries, the passages we checked, and the decisions for eleven candidates.
+
+To enter the core comparison, a study had to test an autoscaler or a resource allocation policy on interactive microservices and report a resource or request outcome. We added pHPA because it measures scale-out along a service chain, and Galileo-ASc because it compares directly with Autothrottle. Five other candidates were kept or flagged as background reading, and four were excluded from the core. Table~\ref{tab:controllers} lists the ten studies. We have no reliable count of all search hits, and a second reviewer did not repeat the screening.
+
+\subsection{What We Recorded}
+We linked each entry to the experiment, figure, or table that supports it. We recorded the workload, platform, baseline settings, scaling action, and what the authors counted. Straesser et al. discuss workload design and performance metrics separately \cite[Secs.~3.1, 3.2, and~3.4]{straesser2023guideline}.
 
 \begin{table*}[t]
 \caption{Comparators and measurement milestones in the ten core studies. Evidence refers to the cited experiments.}
@@ -85,7 +96,7 @@ SHOWAR \cite[Secs.~5.2 and~5.5]{showar2021} & Kubernetes and moving-window Autop
 \addlinespace[1pt]
 PBScaler \cite[Table~2 and Fig.~13]{pbscaler2024} & Kubernetes HPA and adapted horizontal SHOWAR among baselines & Replica-count series & Desired versus Ready counts unresolved & Share of p90 observations above target; modeled CPU-plus-memory cost \\
 \addlinespace[1pt]
-pHPA \cite[Figs.~1 and 5]{choi2021phpa} & Kubernetes HPA and coordinated manual provisioning in motivation & Replica additions along a call chain & Instance creation excluding image download; Ready unverified & Service traffic-peak timing; end-to-end latency percentiles \\
+pHPA \cite[Figs.~1, 3, and~5]{choi2021phpa} & Kubernetes HPA and coordinated manual provisioning in motivation & Replica additions along a call chain & Instance creation excluding image-download network delay; Ready unverified & Service traffic-peak timing; end-to-end latency percentiles \\
 \addlinespace[1pt]
 Autothrottle \cite[Fig.~9]{autothrottle2024} & Vertical CPU baseline on the long-run trace & Applied CPU quotas and allocated cores & New-pod readiness inapplicable & Number of hours with request p99 above 200~ms \\
 \addlinespace[1pt]
@@ -93,7 +104,7 @@ Sinan \cite[Figs.~11--12]{sinan2021} & Utilization-based policies and PowerChief
 \addlinespace[1pt]
 FIRM \cite[Fig.~10 and Table~6]{firm2020} & Kubernetes autoscaling and additive-increase/multiplicative-decrease & Resource changes after injected interference & Warm and cold container start; Ready unverified & Time to SLO mitigation after anomaly injection \\
 \addlinespace[1pt]
-Erms \cite[Figs.~13--14]{erms2023} & Priorities with recomputed budgets versus first-come, first-served & Allocated containers and latency budgets & Ready timing unverified & p95 relative to SLA; containers allocated \\
+Erms \cite[Figs.~13--14]{erms2023} & Dynamic workload comparison; separate priority versus first-come, first-served test & Allocated containers and latency budgets & Ready timing unverified & p95 relative to SLA; containers allocated \\
 \addlinespace[1pt]
 Galileo-ASc \cite[Fig.~9 and App.~D]{saxena2026galileo} & Autothrottle with a 30-s step (original default 60~s) & Applied tier CPU allocations & New-pod readiness inapplicable & Violations by request type and allocated cores \\
 \addlinespace[1pt]
@@ -102,29 +113,20 @@ Key Considerations \cite[Figs.~1, 9 and Tables~IV--V]{keyconsiderations2025} & S
 \end{tabularx}
 \end{table*}
 
-\section{Study Selection and Evidence Extraction}
-\subsection{Search and Screening}
-We started with eight empirical studies on autoscaling and resource management for interactive microservices. We kept a record of the later search, but the original shortlist has no complete list of candidates. On December 6, 2026, we ran ten queries for work published from January 2020 onward. Two of the queries looked for named papers. We used web searches restricted to ACM Digital Library, USENIX, IEEE Xplore, SPEC/ICPE, and arXiv, as well as open searches for publisher and author copies. The screening log gives the queries, the passages we checked, and the decisions for eleven candidates.
-
-To enter the core comparison, a study had to test an autoscaler or a resource allocation policy on interactive microservices and report a resource or request outcome. We added pHPA because it measures scale-out along a service chain, and Galileo-ASc because it compares directly with Autothrottle. Five other candidates were kept or flagged as background reading, and four were excluded from the core. Table~\ref{tab:controllers} lists the ten studies. We have no reliable count of all search hits, and a second reviewer did not repeat the screening.
-
-\subsection{What We Recorded}
-We linked each entry to the experiment, figure, or table that supports it. We recorded the workload, platform, baseline settings, scaling action, and what the authors counted. This follows Straesser et al.'s distinction between how a comparison is set up and how performance is measured \cite{straesser2023guideline}.
-
-We kept the request for capacity separate from the observations that followed. A container can start before its pod becomes Ready. An EndpointSlice can list the pod as ready before we see it serve a successful request \cite{kubeendpointslices}. We marked a timing measure as unverified when the cited result did not establish it. New-pod readiness does not apply to tests that only change CPU quotas on existing pods. Where a study measured recovery or mitigation, we kept its own definition.
+We kept the request for capacity separate from the observations that followed. A container can start before its pod becomes Ready. An EndpointSlice can list the pod as ready before we see it serve a successful request \cite{kubeendpointslices}. When the authors did not specify whether their replica count meant desired or Ready pods, we recorded the count and marked readiness timing as unverified. New-pod readiness does not apply to tests that only change CPU quotas on existing pods. Where a study measured recovery or mitigation, we kept its own definition.
 
 The figure and table numbers for PBScaler and \emph{Key Considerations} refer to the arXiv versions linked in the references. For Erms, we used the original ASPLOS paper \cite{pbscaler2024,keyconsiderations2025,erms2023}. A second reviewer did not repeat the extraction.
 
 \section{Controller Signals and Actions}
-PBScaler looks for unusual behavior between services to find a bottleneck. The pHPA prototype uses frontend load to predict how much CPU downstream services will need. Erms assigns latency budgets across the service graph, including shared microservices. Smart HPA and ProSmart HPA work within a common resource budget. Smart HPA uses measured demand, and ProSmart HPA uses forecast demand \cite{pbscaler2024,choi2021phpa,erms2023,prosmart2025}.
+PBScaler looks for unusual behavior between services to find a bottleneck. The pHPA prototype predicts each service's CPU use from frontend load \cite[Secs.~3 and~4.1]{choi2021phpa}. Erms assigns latency budgets across the service graph, including shared microservices. Smart HPA and ProSmart HPA work within a common resource budget. Smart HPA uses measured demand, and ProSmart HPA uses forecast demand \cite{pbscaler2024,erms2023,prosmart2025}.
 
 Autothrottle uses CPU throttling and application feedback to adjust CPU quotas. Sinan predicts latency at different CPU allocations. Galileo-ASc estimates how tail latency changes when load or resource allocation changes. SHOWAR changes replica sizes and counts and provides placement hints. FIRM uses request traces and resource contention to decide where to change limits or add capacity. \emph{Key Considerations} tests existing controllers to see how application and deployment settings affect the results \cite{autothrottle2024,sinan2021,saxena2026galileo,showar2021,firm2020,keyconsiderations2025}.
 
 \section{What the Studies Measured}
 \subsection{Baseline Settings}
-PBScaler's horizontal version of SHOWAR uses 90th-percentile (p90) request latency in place of kernel run-queue delay. A request can be slow because it is waiting for a remote call, even when the caller spends little time in the CPU run queue. The two signals can therefore lead to different scaling decisions \cite[Sec.~4.1.3]{pbscaler2024}. For the bursty traces in Galileo-ASc, both controllers used a 30-s step. The original Autothrottle default was 60~s. The comparison setup used gRPC to pass workload and latency measurements between the controller and client. Some of the reported Env-A results show fewer service-level objective (SLO) violations alongside higher average CPU allocation \cite[Sec.~7.2.1 and App.~D]{saxena2026galileo}.
+PBScaler's horizontal version of SHOWAR uses p90 request latency in place of kernel run-queue delay. A request can be slow because it is waiting for a remote call, even when the caller spends little time in the CPU run queue. The two signals can therefore lead to different scaling decisions \cite[Sec.~4.1.3]{pbscaler2024}. For the bursty traces in Galileo-ASc, both controllers used a 30-s step. The original Autothrottle default was 60~s. The comparison setup used gRPC to pass workload and latency measurements between the controller and client. Some of the reported Env-A results show fewer service-level objective (SLO) violations alongside higher average CPU allocation \cite[Sec.~7.2.1 and App.~D]{saxena2026galileo}.
 
-SHOWAR tests vertical sizing on its own by measuring unused memory below the limit and out-of-memory events. Erms tests request priorities together with recalculated latency budgets. It is harder to attribute a result to one change when several parts of a benchmark change together \cite[Sec.~5.2]{showar2021}\cite[Fig.~14]{erms2023}.
+SHOWAR disables horizontal scaling for its vertical-sizing test and measures memory slack and out-of-memory events \cite[Sec.~5.2 and Fig.~5]{showar2021}. In Erms's priority test, switching from first-come, first-served also changes latency targets and allocations for non-shared services \cite[Sec.~6.4.2 and Fig.~14(b)]{erms2023}.
 
 For example, the Sock-Shop login test in \emph{Key Considerations} used adjusted probes, extra CPU for JVM startup, and a limit on Carts replicas. On the updated benchmark, PBScaler recorded 387 violations and 6,928 CPU core-minutes. Kubernetes HPA recorded 1,563 violations and 11,754 core-minutes. The counts describe that setup. Table~\ref{tab:pb-comparison} uses a different measure, the share of p90 observations above a target \cite[Tables~IV--V]{keyconsiderations2025}.
 
@@ -132,7 +134,7 @@ For example, the Sock-Shop login test in \emph{Key Considerations} used adjusted
 On Online Boutique, PBScaler had a lower modeled cost than Kubernetes HPA, but more p90 readings exceeded the target. On Train Ticket, PBScaler had both a lower cost and a smaller share of readings above the target. Adapted SHOWAR had the lowest modeled cost of the three controllers on both workloads. It also had a higher share of readings above the target than PBScaler on both. The target was 500~ms for Online Boutique and 200~ms for Train Ticket, so each set of breach rates should be read within its own workload (Table~\ref{tab:pb-comparison}) \cite[Table~2]{pbscaler2024}.
 
 \begin{table}[t]
-\caption{Selected PBScaler comparisons on Wikipedia-derived traces \cite[Table~2]{pbscaler2024}.}
+\caption{Selected results on Wikipedia-derived traces re-tabulated from \cite[Table~2]{pbscaler2024}.}
 \label{tab:pb-comparison}
 \centering
 \small
@@ -152,12 +154,12 @@ Adapted SHOWAR & \$2.49 & 13.74\% & \$13.64 & 9.39\% \\
 \parbox{\columnwidth}{\footnotesize Cost is modeled CPU plus memory. Breach is the share of end-to-end p90 observations above 500~ms for Online Boutique and 200~ms for Train Ticket.}
 \end{table}
 
-On the daily Train-Ticket trace, Autothrottle and its tuned vertical CPU baseline allocated 30.4 and 41.2 cores on average under an hourly p99 target of 1,000~ms. On a separate long-running Social Network trace, they recorded 5 and 71 hours with p99 above a 200-ms target. Sinan instead reports the fraction of execution time that meets its end-to-end quality of service (QoS) target. These results describe different quantities, even when the studies use a tail-latency target \cite[Table~1 and Fig.~9]{autothrottle2024}\cite[Sec.~5.3]{sinan2021}.
+On the daily Train-Ticket trace, Autothrottle and its tuned vertical CPU baseline allocated 30.4 and 41.2 cores on average under an hourly p99 target of 1,000~ms. On a separate long-running Social Network trace, they recorded 5 and 71 hours with p99 above a 200-ms target \cite[Table~1 and Fig.~9]{autothrottle2024}. Sinan reports the fraction of execution time that meets its end-to-end quality of service (QoS) target \cite[Sec.~5.3]{sinan2021}.
 
-Erms compares the 95th-percentile latency (p95) with its service-level agreement (SLA) and counts allocated containers. In ProSmart's Online Boutique tests, the authors varied how far ahead the controller predicted demand. At 25~s, ProSmart reported 25.34\% less CPU underprovisioning than reactive Smart HPA. This is the estimated demand beyond allocated capacity, and the figures for this test do not establish request latency. Full-system SHOWAR reports average sums of configured replica memory limits of 205~GB for SHOWAR, 249~GB for Kubernetes, and 264~GB for the moving-window Autopilot implementation \cite[Figs.~13--14]{erms2023}\cite[Figs.~8--9]{prosmart2025}\cite[Sec.~5.5]{showar2021}.
+Under a dynamic Social Network workload, Erms reports allocated containers and end-to-end p95 against a 200-ms service-level agreement (SLA) \cite[Sec.~6.3.2 and Fig.~13]{erms2023}. In ProSmart's Online Boutique tests, the authors varied how far ahead the controller predicted demand. At 25~s, ProSmart reported 25.34\% less CPU underprovisioning than reactive Smart HPA \cite[Sec.~5.3 and Figs.~8--9]{prosmart2025}. This is the estimated demand beyond allocated capacity, and the figures for this test do not establish request latency. In the 24-hour Social Network test, the average sums of replica memory limits were 205~GB for SHOWAR, 249~GB for Kubernetes, and 264~GB for its moving-window Autopilot baseline \cite[Sec.~5.5 and Fig.~8(b)]{showar2021}.
 
 \subsection{When Capacity Became Available}
-pHPA reports how long instances take to start and when traffic peaks at different services. FIRM records container start and the time it takes to mitigate an injected problem. PBScaler plots replica counts, but the cited figure does not say when those replicas became Ready. Zhou et al. report that the default scheduler reached 20 Ready replicas before the service met their recovery rule \cite[Sec.~5.3.2]{zhou2026rapidscheduling}. For tests that only adjust CPU quotas, the relevant change is when the new allocation takes effect (Table~\ref{tab:controllers}).
+pHPA reports instance creation times and shows later traffic peaks downstream in Online Boutique \cite[Sec.~2 and Figs.~1 and~5]{choi2021phpa}. FIRM records container start and the time it takes to mitigate an injected problem. PBScaler plots replica counts, but the cited figure does not say when those replicas became Ready. Zhou et al. report that the default scheduler reached 20 Ready replicas before the service met their recovery rule \cite[Sec.~5.3.2]{zhou2026rapidscheduling}. For tests that only adjust CPU quotas, the relevant change is when the new allocation takes effect (Table~\ref{tab:controllers}).
 
 \section{Paired Readiness Experiments}
 \subsection{Exploratory Pilot and Harness Revision}
@@ -286,12 +288,12 @@ With the same scheduled scale-out from two to four replicas, delayed readiness p
 The stock HPA pairs show how the service and controller responded together. Scale-out timing and replica targets varied between trials. The primary results use different windows, and the modes ran in separate blocks. The full-burst columns in Table~\ref{tab:paired-trials} give both results over the same window. Estimating how much the controller mode changes the effect of the readiness delay would require randomizing the mode as well.
 
 \subsection{Limits and Reproduction}
-We tested one synthetic endpoint, one burst pattern, and three pairs per mode on a single node. The readiness delay was a timed gate. A real cold start can also require an image pull or extra CPU and memory to initialize the application. Running the load generator on the same node as the service could also affect request timing under load. The first attempt at HPA pair 3 exceeded the dispatch-lag limit.
+We tested one synthetic endpoint, one burst pattern, and three pairs per mode on a single node. The readiness timer started when the work socket began listening. The gate delays traffic eligibility for a running pod. Image pulls and application initialization fall outside the imposed delay. Running the load generator on the same node as the service could also affect request timing under load. The first attempt at HPA pair 3 exceeded the dispatch-lag limit.
 
 Requests in a trial share a deployment and load history. We use them to compute each trial's on-time share, then compare the two trials in each pair. Each mode yields three paired differences.
 
-% Replace the placeholder with the GitHub repository URL before release.
-The reproducibility supplement \textit{[repository link pending]} includes the screening log, evidence matrix, protocols, raw logs, and analysis scripts. Its README lists the datasets and gives commands to verify the files and rebuild the results and Figure~\ref{fig:paired-readiness} without Kubernetes.
+The reproducibility supplement includes the screening log, evidence matrix, protocols, raw logs, and analysis scripts. The README gives commands to verify the files and rebuild the results and Figure~\ref{fig:paired-readiness} without Kubernetes.
+\par\noindent\href{https://github.com/iHarshSinha/KubernetesSurvey}{\nolinkurl{github.com/iHarshSinha/KubernetesSurvey}}
 
 \par\noindent\begin{minipage}{\columnwidth}
 \section*{Acknowledgment}
