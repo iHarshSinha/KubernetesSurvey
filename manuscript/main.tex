@@ -65,9 +65,9 @@ microservices, Kubernetes, autoscaling, readiness, tail latency, performance eva
 \section{Introduction}
 Microservices can be deployed independently \cite{yesterday2017}. During a burst, newly requested replicas take time to become ready, and requests can still miss deadlines once those replicas begin serving. Earlier studies describe how startup, resource contention, and readiness probes affect these stages \cite{keyconsiderations2025,choi2021phpa}.
 
-In their preprint, Xu et al. group microservice autoscalers by infrastructure, architecture, scaling method, objective, and behavior model \cite{taxonomy2026}. Jeong and Jeong review cloud-native autoscaling and the environments, datasets, and metrics used to evaluate it \cite{comprehensive2025}. For ten studies, we recorded the workload, baseline, scaling action, and how the authors counted each outcome. PBScaler counts 90th-percentile (p90) latency readings above a target. Autothrottle counts hours with 99th-percentile latency above its target (Table~\ref{tab:controllers}). Our experiments count individual requests that meet a deadline.
+Xu et al. classify microservice autoscalers by infrastructure, architecture, scaling method, objective, and behavior model \cite{taxonomy2026}. Jeong and Jeong review evaluation settings, datasets, and metrics \cite{comprehensive2025}. Across the ten studies, PBScaler counts 90th-percentile (p90) latency readings above target, while Autothrottle counts hours with 99th-percentile latency above target (Table~\ref{tab:controllers}). Our experiments count individual requests that meet a deadline.
 
-Zhou et al. compare schedulers under the Horizontal Pod Autoscaler (HPA), tracking desired replicas, Ready pods, and recovery against 99th-percentile (p99) latency and error-rate targets \cite[Secs.~5.2.2, 5.3.2]{zhou2026rapidscheduling}. Huang's InferScale preprint tests CPU and external-metric HPA during an inference burst with a 45-s startup delay \cite[Sec.~II-B]{huang2026inferscale}.
+Zhou et al. compare schedulers under the Horizontal Pod Autoscaler (HPA), tracking desired replicas, Ready pods, and recovery against 99th-percentile (p99) latency and error-rate targets \cite[Secs.~5.2.2, 5.3.2]{zhou2026rapidscheduling}. Huang's InferScale preprint tests CPU and external-metric HPA during an inference burst with a 45-s startup delay \cite[Sec.~II-B]{huang2026inferscale}. Jinna and Kondisetty break down the time to SLO-capable inference serving and vary cold-start duration in a bursty trace replay \cite[Figs.~4 and~5(a)]{jinna2023autoscaling}.
 
 Both experiments use one isolated synthetic HTTP endpoint. In the scripted experiment, we request four replicas from a starting count of two at burst second 15, with and without a 20-s readiness gate. We record Pod Ready, the first observed ready endpoint and the first successful reply from an added pod. We also count the share of offered requests that meet the deadline. A second set of pairs uses the same burst with stock CPU HPA choosing when and how much to scale.
 
@@ -301,7 +301,7 @@ We used OpenAI Codex to draft protocols and manuscript text, screen literature, 
 
 \clearpage
 % Balance the bibliography columns on the last page.
-\IEEEtriggeratref{10}
+\IEEEtriggeratref{11}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
