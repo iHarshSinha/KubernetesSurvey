@@ -55,7 +55,7 @@ b.thangaraju@iiitb.ac.in}
 \maketitle
 
 \begin{abstract}
-A scale request, a Ready pod, and a successful reply mark different stages of Kubernetes scale-out. A focused review of ten studies compares which stages they measure and how they count latency violations. Two experiments with one synthetic HTTP endpoint track these stages and ready endpoints. Each uses three trial pairs on one node and a 75-s burst at 40 requests/s. Of all offered requests, those returning HTTP 200 within 250~ms of scheduled arrival count as on time. With a fixed request to scale from two to four replicas, a 20-s readiness gate delayed the first successful new-pod reply by a median of 18.0~s. On-time success fell by a median of 54.3 percentage points in the 30~s after the scripted request. In trials with stock CPU-based Horizontal Pod Autoscaler (HPA), the median paired drop was 14.1 percentage points over the 75-s burst, with varying scale times and replica counts. Within the burst, two normal HPA trials and no delayed trials met the recovery rule of at least 95\% on-time success in two consecutive five-second windows. The experiments show why load tests should measure both the first successful reply from added capacity and sustained on-time success.
+When does Kubernetes scale-out start helping requests meet their deadlines? In three scripted trial pairs, we scheduled the same increase from two to four replicas in both readiness conditions. A 20-s readiness gate delayed the first successful reply from an added pod by a median of 18.0~s and reduced on-time success by a median of 54.3 percentage points in the 30-s window starting at the scheduled scale-out time. We tracked the scale action, Pod Ready, the first observed ready endpoint, and the first successful reply from an added pod. Of all offered requests, those returning HTTP 200 within 250~ms of scheduled arrival counted as on time. Each experiment used three trial pairs on one node with a synthetic HTTP endpoint and a 75-s burst at 40 requests/s. In the stock CPU-based Horizontal Pod Autoscaler trials, the median paired drop in on-time success was 14.1 percentage points over the full burst with delayed readiness. Scale timing and replica counts varied across those trials. Within the burst, two normal trials and no delayed trials reached at least 95\% on-time success in two consecutive five-second windows. A focused review of ten studies compares which scale-out stages they measure and how they count latency violations. The findings show why load tests should measure both the first successful reply from an added pod and sustained on-time success.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -298,7 +298,7 @@ The reproducibility supplement includes the screening log, evidence matrix, prot
 
 \par\medskip
 \section*{Acknowledgment}
-We used OpenAI Codex to draft protocols and manuscript text, screen literature, write code, run and analyze experiments, and generate Figure~\ref{fig:paired-readiness}.
+We used OpenAI Codex to help write the manuscript and experimental code, analyze the experimental results, and generate Figure~\ref{fig:paired-readiness}.
 
 \clearpage
 % Balance the bibliography columns on the last page.
