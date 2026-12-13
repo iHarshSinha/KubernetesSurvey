@@ -55,7 +55,7 @@ b.thangaraju@iiitb.ac.in}
 \maketitle
 
 \begin{abstract}
-We measured how a 20-s readiness delay affected request deadlines during scale-out on one Kubernetes node. We also reviewed ten autoscaling studies to see which stages of scale-out they measured and how they counted latency violations. Each experiment used three pairs of trials and a 75-s burst at 40 requests/s. A request was on time if it returned HTTP 200 within 250~ms of its scheduled arrival. In the scripted experiment, both trials in each pair requested a change from two to four replicas at the same scheduled time. With delayed readiness, the first successful reply from a new pod arrived a median of 18.0~s later. On-time success fell by a median of 54.3 percentage points in the 30~s after the scheduled scale-out. With the stock CPU-based Horizontal Pod Autoscaler (HPA), the delayed trials had a median paired drop of 14.1 percentage points in on-time success over the full 75-s burst. Within the burst, two of three normal HPA trials met the recovery criterion of at least 95\% on-time success in two consecutive five-second windows. No delayed trial met it. HPA scale timing and observed replica counts varied across trials. These results describe the tested synthetic workload.
+A scale request, a Ready pod, and a successful reply mark different stages of Kubernetes scale-out. A focused review of ten studies compares which stages they measure and how they count latency violations. Two experiments with one synthetic HTTP endpoint track these stages and ready endpoints. Each uses three trial pairs on one node and a 75-s burst at 40 requests/s. Of all offered requests, those returning HTTP 200 within 250~ms of scheduled arrival count as on time. With a fixed request to scale from two to four replicas, a 20-s readiness gate delayed the first successful new-pod reply by a median of 18.0~s. On-time success fell by a median of 54.3 percentage points in the 30~s after the scripted request. In trials with stock CPU-based Horizontal Pod Autoscaler (HPA), the median paired drop was 14.1 percentage points over the 75-s burst, with varying scale times and replica counts. Within the burst, two normal HPA trials and no delayed trials met the recovery rule of at least 95\% on-time success in two consecutive five-second windows. The experiments show why load tests should measure both the first successful reply from added capacity and sustained on-time success.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -63,17 +63,17 @@ microservices, Kubernetes, autoscaling, readiness, tail latency, performance eva
 \end{IEEEkeywords}
 
 \section{Introduction}
-Microservices can be deployed independently \cite{yesterday2017}. During a burst, newly requested replicas take time to become ready, and requests can still miss deadlines once those replicas begin serving. Earlier studies describe how startup, resource contention, and readiness probes affect these stages \cite{keyconsiderations2025,choi2021phpa}.
+Microservices can be deployed independently \cite{yesterday2017}. During a burst, startup, resource contention, and readiness probes can affect when added replicas begin serving requests \cite{keyconsiderations2025,choi2021phpa}.
 
-Xu et al. classify microservice autoscalers by infrastructure, architecture, scaling method, objective, and behavior model \cite{taxonomy2026}. Jeong and Jeong review evaluation settings, datasets, and metrics \cite{comprehensive2025}. Across the ten studies, PBScaler counts 90th-percentile (p90) latency readings above target, while Autothrottle counts hours with 99th-percentile latency above target (Table~\ref{tab:controllers}). Our experiments count individual requests that meet a deadline.
+Xu et al. classify microservice autoscalers by infrastructure, architecture, scaling method, objective, and behavior model \cite{taxonomy2026}. Jeong and Jeong survey cloud-native autoscaling techniques \cite{comprehensive2025}. Among the ten studies here, PBScaler counts 90th-percentile (p90) latency readings above target, while Autothrottle counts hours with 99th-percentile latency above target (Table~\ref{tab:controllers}). Our experiments count individual requests that meet a deadline.
 
 Zhou et al. compare schedulers under the Horizontal Pod Autoscaler (HPA), tracking desired replicas, Ready pods, and recovery against 99th-percentile (p99) latency and error-rate targets \cite[Secs.~5.2.2, 5.3.2]{zhou2026rapidscheduling}. Huang's InferScale preprint tests CPU and external-metric HPA during an inference burst with a 45-s startup delay \cite[Sec.~II-B]{huang2026inferscale}. Jinna and Kondisetty break down the time to SLO-capable inference serving and vary cold-start duration in a bursty trace replay \cite[Figs.~4 and~5(a)]{jinna2023autoscaling}.
 
-Both experiments use one isolated synthetic HTTP endpoint. In the scripted experiment, we request four replicas from a starting count of two at burst second 15, with and without a 20-s readiness gate. We record Pod Ready, the first observed ready endpoint and the first successful reply from an added pod. We also count the share of offered requests that meet the deadline. A second set of pairs uses the same burst with stock CPU HPA choosing when and how much to scale.
+Both experiments use the same isolated synthetic HTTP endpoint. We record Pod Ready, the first observed ready endpoint, and the first completed HTTP 200 reply from an added pod. We also count the share of all offered requests that meet the deadline. In the scripted experiment, both conditions request four replicas at burst second 15 from a starting count of two. Stock CPU HPA chooses the action in the second experiment.
 
 \section{Study Selection and Evidence Extraction}
 \subsection{Search and Screening}
-We started with eight empirical studies on autoscaling and resource management for interactive microservices. We kept a record of the later search, but the original shortlist has no complete list of candidates. On December 6, 2026, we ran ten queries for work published from January 2020 onward. Two of the queries looked for named papers. We used web searches restricted to ACM Digital Library, USENIX, IEEE Xplore, SPEC/ICPE, and arXiv, as well as open searches for publisher and author copies. The screening log gives the queries, the passages we checked, and the decisions for eleven candidates.
+This focused review started from eight empirical studies on interactive microservices. The original shortlist has no complete candidate list. On December 6, 2026, we ran ten queries for work published from January 2020 onward. Two of the queries looked for named papers. We used web searches restricted to ACM Digital Library, USENIX, IEEE Xplore, SPEC/ICPE, and arXiv, as well as open searches for publisher and author copies. The screening log records the queries, passages, and decisions for eleven candidates.
 
 To enter the core comparison, a study had to test an autoscaler or a resource allocation policy on interactive microservices and report a resource or request outcome. We added pHPA because it measures scale-out along a service chain, and Galileo-ASc because it compares directly with Autothrottle. Five other candidates were kept or flagged as background reading, and four were excluded from the core. Table~\ref{tab:controllers} lists the ten studies. We have no reliable count of all search hits, and a second reviewer did not repeat the screening.
 
@@ -128,7 +128,7 @@ PBScaler's horizontal version of SHOWAR uses p90 request latency in place of ker
 
 SHOWAR disables horizontal scaling for its vertical-sizing test and measures memory slack and out-of-memory events \cite[Sec.~5.2 and Fig.~5]{showar2021}. In Erms's priority test, switching from first-come, first-served also changes latency targets and allocations for non-shared services \cite[Sec.~6.4.2 and Fig.~14(b)]{erms2023}.
 
-For example, the Sock-Shop login test in \emph{Key Considerations} used adjusted probes, extra CPU for JVM startup, and a limit on Carts replicas. On the updated benchmark, PBScaler recorded 387 violations and 6,928 CPU core-minutes. Kubernetes HPA recorded 1,563 violations and 11,754 core-minutes. The counts describe that setup. Table~\ref{tab:pb-comparison} uses a different measure, the share of p90 observations above a target \cite[Tables~IV--V]{keyconsiderations2025}.
+The Sock-Shop login test in \emph{Key Considerations} used adjusted probes, extra CPU for JVM startup, and a limit on Carts replicas. On the updated benchmark, PBScaler recorded 387 violations and 6,928 CPU core-minutes. Kubernetes HPA recorded 1,563 violations and 11,754 core-minutes. The counts describe that setup. Table~\ref{tab:pb-comparison} uses a different measure, the share of p90 observations above a target \cite[Tables~IV--V]{keyconsiderations2025}.
 
 \subsection{Latency and Resource Results}
 On Online Boutique, PBScaler had a lower modeled cost than Kubernetes HPA, but more p90 readings exceeded the target. On Train Ticket, PBScaler had both a lower cost and a smaller share of readings above the target. Adapted SHOWAR had the lowest modeled cost of the three controllers on both workloads. It also had a higher share of readings above the target than PBScaler on both. The target was 500~ms for Online Boutique and 200~ms for Train Ticket, so each set of breach rates should be read within its own workload (Table~\ref{tab:pb-comparison}) \cite[Table~2]{pbscaler2024}.
@@ -159,14 +159,14 @@ On the daily Train-Ticket trace, Autothrottle and its tuned vertical CPU baselin
 Under a dynamic Social Network workload, Erms reports allocated containers and end-to-end p95 against a 200-ms service-level agreement (SLA) \cite[Sec.~6.3.2 and Fig.~13]{erms2023}. In ProSmart's Online Boutique tests, the authors varied how far ahead the controller predicted demand. At 25~s, ProSmart reported 25.34\% less CPU underprovisioning than reactive Smart HPA \cite[Sec.~5.3 and Figs.~8--9]{prosmart2025}. This is the estimated demand beyond allocated capacity, and the figures for this test do not establish request latency. In the 24-hour Social Network test, the average sums of replica memory limits were 205~GB for SHOWAR, 249~GB for Kubernetes, and 264~GB for its moving-window Autopilot baseline \cite[Sec.~5.5 and Fig.~8(b)]{showar2021}.
 
 \subsection{When Capacity Became Available}
-pHPA reports instance creation times and shows later traffic peaks downstream in Online Boutique \cite[Sec.~2 and Figs.~1 and~5]{choi2021phpa}. FIRM records container start and the time it takes to mitigate an injected problem. PBScaler plots replica counts, but the cited figure does not say when those replicas became Ready. Zhou et al. report that the default scheduler reached 20 Ready replicas before the service met their recovery rule \cite[Sec.~5.3.2]{zhou2026rapidscheduling}. For tests that only adjust CPU quotas, the relevant change is when the new allocation takes effect (Table~\ref{tab:controllers}).
+pHPA reports instance creation times and shows later traffic peaks downstream in Online Boutique \cite[Sec.~2 and Figs.~1 and~5]{choi2021phpa}. FIRM records container start and the time it takes to mitigate an injected problem. PBScaler plots replica counts, but the cited figure does not say when those replicas became Ready. Zhou et al. report that the default scheduler reached 20 Ready replicas before the service met their recovery rule \cite[Sec.~5.3.2]{zhou2026rapidscheduling}. Quota-only tests track when the allocation takes effect (Table~\ref{tab:controllers}). For replica scale-out, our experiment follows the action, readiness, first observed serving, and deadline success on one timeline.
 
 \section{Paired Readiness Experiments}
 \subsection{Exploratory Pilot and Harness Revision}
-We first ran six pilot trials with stock CPU HPA on one node, three with normal readiness and three with delayed readiness. The 120-s burst offered 65 requests/s, or 7,800 requests per trial. For the first new pod observed as a ready endpoint, the time from container start to Pod Ready was 0 to 1~s in the normal trials and 20 to 21~s in the delayed trials. We use these pilot runs to explain the changes to our test setup (Table~\ref{tab:exploratory}).
+We first ran six pilot trials with stock CPU HPA on one node, three with normal readiness and three with delayed readiness. The 120-s burst offered 65 requests/s, or 7,800 requests per trial. For the first new pod observed as a ready endpoint, the time from container start to Pod Ready was 0 to 1~s in the normal trials and 20 to 21~s in the delayed trials. The pilot guided the harness changes (Table~\ref{tab:exploratory}).
 
 \begin{table}[t]
-\caption{Exploratory HPA pilot with the original harness.}
+\caption{Exploratory HPA pilot. Both recovery rules were applied to the same trials.}
 \label{tab:exploratory}
 \centering
 \footnotesize
@@ -187,10 +187,10 @@ Trial & timeouts & HTTP 200 & Original & Deadline \\
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\columnwidth}{\footnotesize The warm-up offered 400 requests per trial. Each burst offered 7,800. A dash denotes recovery unobserved by 120~s.}
+\parbox{\columnwidth}{\footnotesize Each trial offered 400 warm-up requests and 7,800 burst requests. The two recovery columns use the original percentile rule and the arrival-deadline rule. A dash means recovery was unobserved by 120~s.}
 \end{table}
 
-In the pilot, one HTTP server handled both work and readiness checks. In all six trials, Kubernetes logged probe timeouts for both starting pods before scale-out. Three trials had warm-up request timeouts. In one delayed trial, we first saw a starting pod become unready at 31.2~s, before HPA scaled at 78.6~s. The cause is unclear. We separated the probe path and set the backlog before the socket started listening.
+In the pilot, one HTTP server handled both work and readiness checks. In all six trials, Kubernetes logged probe timeouts for the two starting pods before the first recorded scale-out. Three trials had warm-up request timeouts. In one delayed trial, we first saw a starting pod become unready at 31.2~s, before HPA scaled at 78.6~s. The cause is unclear. We separated the probe path and set the backlog before the socket started listening.
 
 The original recovery rule used two consecutive five-second windows, each with p99 at or below 250~ms and at least 309 successful completions. p99 measured dispatch-to-reply time by arrival window, while completions were counted by reply time. Grouping both by scheduled arrival gave the same recovery times. The deadline rule used in the paired runs required 95\% of arrivals in each window to return HTTP 200 within 250~ms of their scheduled time. Under this rule, one normal pilot recovered at 90~s and one delayed pilot recovered five seconds earlier, at 115~s.
 
@@ -260,7 +260,7 @@ HPA & 01-normal & 37.1 & 4 / 4 & 41.1 & 41.8 & 41.4 & 75.0 \\
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\textwidth}{\footnotesize The scripted action uses the patch send time. HPA uses the recorded scale timestamp from the first poll with a desired count above two. HPA counts are the first observed above two and the highest observed. Endpoint time is the end of the first positive query. A dash means recovery was unobserved within the HPA burst.}
+\parbox{\textwidth}{\footnotesize The scripted action uses the patch send time. HPA uses the recorded scale timestamp from the first poll with a desired count above two. HPA counts are the first observed above two and the highest observed. Endpoint time is the end of the first query that found a new ready endpoint. A dash means HPA recovery was unobserved within the burst. Scripted trials have no reported recovery time.}
 \end{table*}
 
 \begin{figure}[t]
@@ -283,16 +283,17 @@ In pairs 1 and 2, the recorded HPA action was about 15~s earlier in the delayed 
 In pair 3 with delayed readiness, a new pod first replied at 59.7~s, and the first positive endpoint query ended at 60.1~s. The difference includes polling and clock uncertainty. Two normal trials met the two-window criterion at 60 and 75~s. The third normal trial met 200 of 200 deadlines in its final window after meeting 167 of 200 in the preceding window. None of the delayed trials met the criterion within the burst.
 
 \section{Discussion and Conclusion}
-Under the fixed scale request, delayed readiness postponed the first successful reply from an added pod and reduced on-time success in every pair.
+When testing scale-out, record the first completed HTTP 200 from an added pod alongside Pod Ready. Then track the share of all scheduled requests meeting the deadline. In the scripted trials, on-time success remained lower with the delay in the final 30~s, after new pods had started replying.
 
-The stock HPA pairs capture the response of the service and controller together. Metric timing and HPA's treatment of missing CPU samples and pods that are still starting can affect scaling \cite{kuberneteshpa}. The archive records aggregate HPA status. Sample age, effective controller sync settings, and the per-pod CPU inputs used for each decision were unrecorded. Table~\ref{tab:paired-trials} gives both modes over the full burst, but the modes ran in separate blocks. Comparing the delay's effect across modes would require randomizing the mode as well.
+The stock HPA pairs describe the service and controller together, with different scale times and replica counts across trials. Metric timing and HPA's treatment of missing samples and starting pods can affect scaling \cite{kuberneteshpa}. The archive shows aggregate HPA status and leaves sample ages, controller sync settings, and per-pod CPU inputs unresolved. Both modes have full-burst results (Table~\ref{tab:paired-trials}) and ran in separate blocks. A comparison of effects across modes would require randomizing the mode too.
 
 \subsection{Limits and Reproduction}
-We tested one synthetic endpoint, one burst pattern, and three pairs per mode on a single node. We exercised the endpoint in isolation. The readiness timer started when the work socket began listening. The gate delays traffic eligibility for a running pod. Image pulls and application initialization fall outside the imposed delay. Running the load generator on the same node as the service could also affect request timing under load. The first attempt at HPA pair 3 exceeded the dispatch-lag limit.
+We tested one isolated endpoint and one burst on one node. The readiness timer began when the work socket started listening. It covers the wait for traffic eligibility after startup. The load generator shared the node with the service and may have affected request timing.
 
-Requests in a trial share a deployment and load history. We use them to compute each trial's on-time share, then compare the two trials in each pair. Each mode yields three paired differences.
+Requests share a deployment and load history within each trial. We describe three paired differences per mode using each trial's on-time share.
 
 The reproducibility supplement includes the screening log, evidence matrix, protocols, raw logs, and analysis scripts. The README gives commands to verify the files and rebuild the results and Figure~\ref{fig:paired-readiness} without Kubernetes.
+\par\noindent\href{https://github.com/iHarshSinha/KubernetesSurvey}{\nolinkurl{github.com/iHarshSinha/KubernetesSurvey}}
 \par\noindent\href{https://github.com/iHarshSinha/KubernetesSurvey/tree/30b553e02aed8401ccccf3fd02db293e53d171e3}{Evidence snapshot (commit 30b553e)}. \href{https://github.com/iHarshSinha/KubernetesSurvey#rebuild-the-results}{Reproduction guide}.
 
 \par\medskip

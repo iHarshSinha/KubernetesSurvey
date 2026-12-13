@@ -1,6 +1,6 @@
 # Reproducibility supplement, version 2
 
-This directory accompanies *From Scale-Out Decisions to Usable Capacity in Cloud-Native Microservices*. It contains the [manuscript snapshot](manuscript/main.pdf), the evidence behind the survey, the experiment harnesses, and the records for the exploratory and paired experiments. Published papers are linked in the survey notes. The paper's [immutable evidence snapshot](https://github.com/iHarshSinha/KubernetesSurvey/tree/30b553e02aed8401ccccf3fd02db293e53d171e3) identifies the public commit containing the data, tables, and analysis used for the reported results. The manuscript and instructions on this branch may contain later editorial or documentation updates.
+This directory accompanies *From Scale-Out Decisions to Usable Capacity in Cloud-Native Microservices*. It contains the [LTB 2027 ACM submission PDF](manuscript/acm/ltb2027-paper.pdf), the [ACM LaTeX source ZIP](manuscript/acm/ltb2027-acm-source.zip), the evidence behind the survey, the experiment harnesses, and the records for the exploratory and paired experiments. Published papers are linked in the survey notes. The paper's [immutable evidence snapshot](https://github.com/iHarshSinha/KubernetesSurvey/tree/30b553e02aed8401ccccf3fd02db293e53d171e3) identifies the public commit containing the data, tables, and analysis used for the reported results. The manuscript and instructions on this branch may contain later editorial or documentation updates.
 
 ## Rebuild the results
 
@@ -22,7 +22,11 @@ The figure was tested with Matplotlib 3.10.9 and NumPy 2.4.4. Different font or 
 
 ## Build the manuscript
 
-Build [the LaTeX source](manuscript/main.tex) with the included `references.bib` and `paired-readiness.pdf`. For a TeX Live installation, use XeLaTeX and BibTeX with IEEEtran, TeX Gyre Termes, and the packages used by the source (`iftex`, `fontspec`, `cite`, `graphicx`, `booktabs`, `tabularx`, `url`, `hyperref`, and `etoolbox`).
+To rebuild the LTB 2027 submission, extract the [ACM LaTeX source ZIP](manuscript/acm/ltb2027-acm-source.zip) into a separate directory and run `tectonic ltb2027-paper.tex` there. The ZIP includes the source, bibliography, figure, and ACM template files.
+
+### IEEE manuscript snapshot
+
+Build [the IEEE LaTeX source](manuscript/main.tex) with the included `references.bib` and `paired-readiness.pdf`. For a TeX Live installation, use XeLaTeX and BibTeX with IEEEtran, TeX Gyre Termes, and the packages used by the source (`iftex`, `fontspec`, `cite`, `graphicx`, `booktabs`, `tabularx`, `url`, `hyperref`, and `etoolbox`).
 
 ```sh
 cd manuscript
@@ -45,7 +49,7 @@ Alternatively, from `manuscript/`, run `tectonic main.tex`. A first Tectonic bui
 | [Paired differences](tables/paired-differences.csv) | Normal minus delayed on-time counts and percentage-point drops before rounding. HPA pair 1 records 967 and 545 on-time replies out of 3,000 requests per trial. |
 | [Endpoint query intervals](tables/endpoint-poll-intervals.csv) | Start and end times of the last negative and first positive queries, their line numbers in each trial's `state.jsonl`, and the new ready pod names. |
 
-The exporter checks the displayed rows of Tables III to V against [the manuscript source](manuscript/main.tex). Empty recovery fields denote unobserved times in the pilot. Table V uses its recovery status to distinguish unobserved HPA recovery from recovery that the paper does not report for the scripted trials.
+The exporter checks the displayed rows of Tables III to V against [the IEEE manuscript source](manuscript/main.tex). These results appear in Tables 3 to 5 in the ACM submission. Empty recovery fields denote unobserved times in the pilot. Table V uses its recovery status to distinguish unobserved HPA recovery from recovery that the paper does not report for the scripted trials.
 
 The scripted primary window includes requests scheduled from second 15 up to second 45. The HPA primary window covers the full 75-second burst. A request meets the deadline when the client records HTTP 200 within 250 ms of scheduled arrival. Endpoint timestamps are relative to scheduled burst onset and expressed on the host clock using the archived load-process wall-clock and monotonic-clock sample. Their extra digits preserve the saved values for inspection. The last negative and first positive queries are observation intervals, which do not establish the exact time the endpoint became ready.
 
