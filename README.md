@@ -1,6 +1,6 @@
 # Request Deadline Recovery After Kubernetes Scale-Out
 
-This repository accompanies the six-page ACM paper [Request Deadline Recovery After Kubernetes Scale-Out](manuscript/acm/ltb2027-paper.pdf). It includes the [LaTeX source bundle](manuscript/acm/ltb2027-acm-source.zip), experiment protocols, archived traces, analysis code, and figures. The study examines how long scheduled HTTP requests continue to miss their deadlines after added Kubernetes pods begin serving traffic.
+This study examines how long scheduled HTTP requests continue to miss their deadlines after added Kubernetes pods begin serving traffic.
 
 ## Study and results
 
@@ -26,7 +26,7 @@ python3 -m venv .venv
 MPLCONFIGDIR=/tmp/kubernetes-survey-mpl .venv/bin/python manuscript/results/reproduce_offnode.py
 ```
 
-The rebuild reads saved traces without starting Kubernetes. It checks 20 scripted pairs, 20 HPA pairs, 25 sweep trials, and the diagnostic and quota pairs; compares the five numeric CSVs with the ACM source bundle; and regenerates both figures. It extracts traces to a temporary directory and writes results to `reproduced/offnode/`. Allow about 750 MiB of temporary disk space. Pass `--output` with a new directory to run it again, or `--strict-figures` to require byte-identical figure PDFs. Figure bytes can vary with plotting libraries and fonts.
+The rebuild reads saved traces without starting Kubernetes. It checks 20 scripted pairs, 20 HPA pairs, 25 sweep trials, and the diagnostic and quota pairs; checks the five numeric CSVs against the archived results; and regenerates both figures. It extracts traces to a temporary directory and writes results to `reproduced/offnode/`. Allow about 750 MiB of temporary disk space. Pass `--output` with a new directory to run it again, or `--strict-figures` to require byte-identical figure PDFs. Figure bytes can vary with plotting libraries and fonts.
 
 | Paper output | Data or figure |
 | --- | --- |
@@ -35,16 +35,6 @@ The rebuild reads saved traces without starting Kubernetes. It checks 20 scripte
 | Sweep trial counts and summary | [sweep-counts.csv](manuscript/results/sweep-counts.csv), [sweep-summary.csv](manuscript/results/sweep-summary.csv) |
 | Exploratory quota comparison | [quota-check.csv](manuscript/results/quota-check.csv) |
 | Paper figures | [recovery timeline](manuscript/results/recovery-timeline.pdf), [readiness sweep](manuscript/results/readiness-sweep.pdf) |
-
-## Build the ACM manuscript
-
-Extract the [source ZIP](manuscript/acm/ltb2027-acm-source.zip) into a separate directory and run:
-
-```sh
-tectonic ltb2027-paper.tex
-```
-
-The bundle contains the LaTeX source, bibliography, figures, result CSVs, and ACM template files. A first Tectonic build may need network access for its TeX bundle.
 
 ## Earlier experiments and literature review
 
