@@ -16,7 +16,7 @@ Differences compare normal readiness with delayed readiness. In every scripted t
 
 The [frozen protocol](experiments/readiness/offnode-study-v1-protocol.md) and [schedule](experiments/readiness/offnode-study-v1-schedule.json) describe the planned comparisons. The [results guide](manuscript/results/README.md) links exact counts, paired estimates, and figures. The [archive inventory](experiments/readiness/offnode-archives/README.md) describes the saved traces.
 
-## Reproduce the paper's results
+## Reproduce the ACM paper results
 
 Use Python 3.12 or later. From the repository root:
 
@@ -36,16 +36,17 @@ The rebuild reads saved traces without starting Kubernetes. It checks 20 scripte
 | Exploratory quota comparison | [quota-check.csv](manuscript/results/quota-check.csv) |
 | Paper figures | [recovery timeline](manuscript/results/recovery-timeline.pdf), [readiness sweep](manuscript/results/readiness-sweep.pdf) |
 
-## Earlier experiments and literature review
+## Repository structure
 
-The [earlier evidence snapshot](https://github.com/iHarshSinha/KubernetesSurvey/tree/30b553e02aed8401ccccf3fd02db293e53d171e3) contains the six-trial pilot and earlier single-node records. The pilot and the earlier IEEE manuscript are separate from the off-node estimates in the ACM paper. The [screening log](literature-review/screening-log.md), [evidence matrix](literature-review/evidence-matrix.md), and [milestone audit](literature-review/milestone-audit.md) document the related-work review.
+| Path | Contents |
+| --- | --- |
+| [`experiments/readiness/offnode-study-v1-protocol.md`](experiments/readiness/offnode-study-v1-protocol.md) | Experimental design, outcome definitions, and validation rules. |
+| [`experiments/readiness/offnode-study-v1-schedule.json`](experiments/readiness/offnode-study-v1-schedule.json) | Trial order, readiness gates, workload settings, and bootstrap configuration. |
+| [`experiments/readiness/offnode-archives/`](experiments/readiness/offnode-archives/) | Compressed raw traces for the scripted, HPA, sweep, and exploratory experiments. |
+| [`experiments/readiness/offnode-unattended/`](experiments/readiness/offnode-unattended/) | Main-study summary, status, and execution log. |
+| [`experiments/readiness/paired/`](experiments/readiness/paired/) | Workload, scripted experiment, and diagnostic analysis code. |
+| [`experiments/readiness/hpa-paired/`](experiments/readiness/hpa-paired/) | HPA experiment and analysis code. |
+| [`manuscript/results/`](manuscript/results/) | Result tables, figures, and scripts to rebuild them from the archives. |
+| [`literature-review/`](literature-review/) | Screening decisions, evidence matrix, and related-work audit. |
 
-The legacy `reproduce.py` and `run_paper.py` target the earlier single-node experiments, not the ACM paper's 20-pair off-node study. The legacy checksum manifest includes the original README, so run the older rebuild from an unchanged checkout of commit `e24bde8` rather than from this updated checkout:
-
-```sh
-git archive e24bde8 | tar -x -C /path/to/empty-directory
-cd /path/to/empty-directory
-python3 reproduce.py
-```
-
-Use the [off-node study protocol](experiments/readiness/offnode-study-v1-protocol.md), [schedule](experiments/readiness/offnode-study-v1-schedule.json), and [study runner](experiments/readiness/run_offnode_study.py) when planning a fresh experiment. New runs produce new measurements and require a suitable dedicated Kubernetes environment; the archived-data rebuild does not.
+The [study runner](experiments/readiness/run_offnode_study.py), protocol, and schedule describe how the experiments were conducted. A fresh run requires a suitable dedicated Kubernetes environment and produces new measurements.
