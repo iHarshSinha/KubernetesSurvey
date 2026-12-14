@@ -1,0 +1,539 @@
+{
+  "protocol_version": 1,
+  "frozen_on": "2026-12-14",
+  "schedule_seed": 20261214,
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 20261215,
+    "interval_percentiles": [
+      2.5,
+      97.5
+    ],
+    "resampling_unit": "whole pair within mode and planned HPA phase stratum"
+  },
+  "standard_trace": {
+    "phases": [
+      [
+        "warm",
+        20,
+        10
+      ],
+      [
+        "burst",
+        75,
+        40
+      ],
+      [
+        "cool",
+        5,
+        10
+      ]
+    ],
+    "deadline_s": 0.25,
+    "dispatch_p99_limit_ms": 50,
+    "starting_replicas": 2,
+    "cpu_mcpu": {
+      "work": {
+        "request": 250,
+        "limit": 350
+      },
+      "health": {
+        "request": 25,
+        "limit": 100
+      }
+    }
+  },
+  "scripted": {
+    "scale_at_burst_s": 15,
+    "scale_replicas": 4,
+    "primary_window_s": [
+      45,
+      75
+    ],
+    "secondary_windows_s": [
+      [
+        15,
+        45
+      ],
+      [
+        0,
+        75
+      ]
+    ],
+    "schedule": [
+      {
+        "pair": 1,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 2,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 3,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 4,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 5,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 6,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 7,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 8,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 9,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 10,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 11,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 12,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 13,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 14,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 15,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 16,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 17,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 18,
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 19,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 20,
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      }
+    ],
+    "max_send_offset_s": 0.25,
+    "max_ack_elapsed_s": 1.0
+  },
+  "hpa": {
+    "min_replicas": 2,
+    "max_replicas": 8,
+    "cpu_utilization_pct": 65,
+    "metrics_resolution_s": 15,
+    "primary_window_s": [
+      0,
+      75
+    ],
+    "after_action_window_s": [
+      0,
+      30
+    ],
+    "phase": {
+      "early": {
+        "target_s": 3.5,
+        "bounds_s": [
+          1,
+          6
+        ]
+      },
+      "late": {
+        "target_s": 11.5,
+        "bounds_s": [
+          9,
+          14
+        ]
+      }
+    },
+    "schedule": [
+      {
+        "pair": 1,
+        "phase": "late",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 2,
+        "phase": "early",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 3,
+        "phase": "late",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 4,
+        "phase": "early",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 5,
+        "phase": "late",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 6,
+        "phase": "late",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 7,
+        "phase": "early",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 8,
+        "phase": "early",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 9,
+        "phase": "late",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 10,
+        "phase": "late",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 11,
+        "phase": "early",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 12,
+        "phase": "early",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 13,
+        "phase": "late",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      },
+      {
+        "pair": 14,
+        "phase": "early",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 15,
+        "phase": "late",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 16,
+        "phase": "late",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 17,
+        "phase": "early",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 18,
+        "phase": "late",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 19,
+        "phase": "early",
+        "readiness_order_s": [
+          0,
+          20
+        ]
+      },
+      {
+        "pair": 20,
+        "phase": "early",
+        "readiness_order_s": [
+          20,
+          0
+        ]
+      }
+    ]
+  },
+  "quota_followup": {
+    "readiness_delay_s": 20,
+    "patch_at_burst_s": 45,
+    "primary_window_s": [
+      50,
+      75
+    ],
+    "schedule": [
+      {
+        "pair": 1,
+        "cpu_limit_order_mcpu": [
+          700,
+          350
+        ]
+      },
+      {
+        "pair": 2,
+        "cpu_limit_order_mcpu": [
+          700,
+          350
+        ]
+      },
+      {
+        "pair": 3,
+        "cpu_limit_order_mcpu": [
+          350,
+          700
+        ]
+      },
+      {
+        "pair": 4,
+        "cpu_limit_order_mcpu": [
+          700,
+          350
+        ]
+      },
+      {
+        "pair": 5,
+        "cpu_limit_order_mcpu": [
+          350,
+          700
+        ]
+      },
+      {
+        "pair": 6,
+        "cpu_limit_order_mcpu": [
+          350,
+          700
+        ]
+      },
+      {
+        "pair": 7,
+        "cpu_limit_order_mcpu": [
+          350,
+          700
+        ]
+      },
+      {
+        "pair": 8,
+        "cpu_limit_order_mcpu": [
+          700,
+          350
+        ]
+      },
+      {
+        "pair": 9,
+        "cpu_limit_order_mcpu": [
+          700,
+          350
+        ]
+      },
+      {
+        "pair": 10,
+        "cpu_limit_order_mcpu": [
+          350,
+          700
+        ]
+      }
+    ]
+  },
+  "delay_sweep": {
+    "burst_s": 105,
+    "late_window_s": [
+      75,
+      105
+    ],
+    "schedule": [
+      {
+        "block": 1,
+        "readiness_order_s": [
+          10,
+          40,
+          20,
+          5,
+          0
+        ]
+      },
+      {
+        "block": 2,
+        "readiness_order_s": [
+          5,
+          10,
+          20,
+          0,
+          40
+        ]
+      },
+      {
+        "block": 3,
+        "readiness_order_s": [
+          10,
+          40,
+          5,
+          20,
+          0
+        ]
+      },
+      {
+        "block": 4,
+        "readiness_order_s": [
+          40,
+          20,
+          10,
+          0,
+          5
+        ]
+      },
+      {
+        "block": 5,
+        "readiness_order_s": [
+          0,
+          20,
+          5,
+          40,
+          10
+        ]
+      }
+    ]
+  }
+}

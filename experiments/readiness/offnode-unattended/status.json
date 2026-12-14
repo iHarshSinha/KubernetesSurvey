@@ -1,0 +1,15 @@
+{
+  "pid": 60761,
+  "state": "completed",
+  "modes": [
+    "scripted",
+    "hpa"
+  ],
+  "completed": {
+    "scripted": 20,
+    "hpa": 20
+  },
+  "mode": null,
+  "pair": null,
+  "archive": "offnode-unattended/runs/hpa-20-1797261294922420000"
+}

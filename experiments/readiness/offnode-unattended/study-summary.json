@@ -1,0 +1,3142 @@
+{
+  "scripted": {
+    "completed": 20,
+    "planned": 20,
+    "pairs": [
+      {
+        "pair": 1,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 929,
+            "first_new_reply_burst_s": 36.747594026000115,
+            "scale_sent_burst_s": 15.007530849000432,
+            "dispatch_p99_ms": 4.988068000784551,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-8qpxp",
+                "work-69bcd85684-gw4pq",
+                "work-69bcd85684-ltzsc",
+                "work-69bcd85684-zk2kb"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1192,
+            "first_new_reply_burst_s": 18.697327560000303,
+            "scale_sent_burst_s": 15.009165100000246,
+            "dispatch_p99_ms": 5.622588000733231,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-cpcjb",
+                "work-57585cfdf4-dwfvg",
+                "work-57585cfdf4-m6b5x",
+                "work-57585cfdf4-wcvjc"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 21.916666666666668,
+        "archive": "paired/runs/offnode-study-scripted-batch-01"
+      },
+      {
+        "pair": 2,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 893,
+            "first_new_reply_burst_s": 36.77184998499979,
+            "scale_sent_burst_s": 15.011363932999302,
+            "dispatch_p99_ms": 6.091893000302662,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-2kzds",
+                "work-69bcd85684-9npt4",
+                "work-69bcd85684-hxggk",
+                "work-69bcd85684-ml8vf"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1192,
+            "first_new_reply_burst_s": 18.69684793399938,
+            "scale_sent_burst_s": 15.008310182999594,
+            "dispatch_p99_ms": 5.649025999446167,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-5rpt7",
+                "work-57585cfdf4-6kb5l",
+                "work-57585cfdf4-6z6n5",
+                "work-57585cfdf4-k4fgh"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 24.916666666666668,
+        "archive": "paired/runs/offnode-study-scripted-batch-01"
+      },
+      {
+        "pair": 3,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 897,
+            "first_new_reply_burst_s": 36.69707152800038,
+            "scale_sent_burst_s": 15.012961766999979,
+            "dispatch_p99_ms": 5.095002000416571,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-b5gtg",
+                "work-69bcd85684-gldtj",
+                "work-69bcd85684-n2dqr",
+                "work-69bcd85684-rjxxc"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1166,
+            "first_new_reply_burst_s": 18.672080225999707,
+            "scale_sent_burst_s": 15.006850349999695,
+            "dispatch_p99_ms": 5.064594999566907,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-6bb4d",
+                "work-57585cfdf4-9bsb4",
+                "work-57585cfdf4-fq28f",
+                "work-57585cfdf4-hktpb"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 22.416666666666668,
+        "archive": "paired/runs/offnode-study-scripted-batch-02"
+      },
+      {
+        "pair": 4,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1173,
+            "first_new_reply_burst_s": 18.69691993499964,
+            "scale_sent_burst_s": 15.010264808999636,
+            "dispatch_p99_ms": 6.396087999746669,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-g8mcq",
+                "work-57585cfdf4-gf6hp",
+                "work-57585cfdf4-qpmxp",
+                "work-57585cfdf4-x8htr"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 953,
+            "first_new_reply_burst_s": 36.671856693000336,
+            "scale_sent_burst_s": 15.013632015999974,
+            "dispatch_p99_ms": 6.534149000799516,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-4hjmq",
+                "work-69bcd85684-9pm44",
+                "work-69bcd85684-hpgd4",
+                "work-69bcd85684-x6jqc"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 18.333333333333332,
+        "archive": "paired/runs/offnode-study-scripted-batch-02"
+      },
+      {
+        "pair": 5,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 885,
+            "first_new_reply_burst_s": 36.69773540099959,
+            "scale_sent_burst_s": 15.015951724999468,
+            "dispatch_p99_ms": 5.501837999872805,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-p47zh",
+                "work-69bcd85684-tw6k7",
+                "work-69bcd85684-v5tbp",
+                "work-69bcd85684-x65nk"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1199,
+            "first_new_reply_burst_s": 18.62140868499955,
+            "scale_sent_burst_s": 15.009142640999926,
+            "dispatch_p99_ms": 5.30497199997626,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-fn5hk",
+                "work-57585cfdf4-nkv22",
+                "work-57585cfdf4-shc8g",
+                "work-57585cfdf4-v7769"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 26.166666666666668,
+        "archive": "paired/runs/offnode-study-scripted-batch-03"
+      },
+      {
+        "pair": 6,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1187,
+            "first_new_reply_burst_s": 18.822705351999502,
+            "scale_sent_burst_s": 15.008625183999357,
+            "dispatch_p99_ms": 5.817942999783554,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-8jxdq",
+                "work-57585cfdf4-8rb2m",
+                "work-57585cfdf4-ntl6j",
+                "work-57585cfdf4-pg64f"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 947,
+            "first_new_reply_burst_s": 36.62263215100029,
+            "scale_sent_burst_s": 15.007829517000573,
+            "dispatch_p99_ms": 6.240228000024217,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-5tt6x",
+                "work-69bcd85684-jnmdw",
+                "work-69bcd85684-l2gx8",
+                "work-69bcd85684-n892c"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 20.0,
+        "archive": "paired/runs/offnode-study-scripted-batch-03"
+      },
+      {
+        "pair": 7,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1150,
+            "first_new_reply_burst_s": 18.69726805999926,
+            "scale_sent_burst_s": 15.007127183000193,
+            "dispatch_p99_ms": 5.466042999614729,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-ql5k2",
+                "work-57585cfdf4-rtvmq",
+                "work-57585cfdf4-srbks",
+                "work-57585cfdf4-tbc5w"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 946,
+            "first_new_reply_burst_s": 36.82291194299978,
+            "scale_sent_burst_s": 15.008613516998594,
+            "dispatch_p99_ms": 6.355997998980456,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-7tsqd",
+                "work-69bcd85684-nltmb",
+                "work-69bcd85684-tpvcq",
+                "work-69bcd85684-zb58m"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 17.0,
+        "archive": "offnode-unattended/runs/scripted-07-1797251523718190000"
+      },
+      {
+        "pair": 8,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 937,
+            "first_new_reply_burst_s": 36.747763026998655,
+            "scale_sent_burst_s": 15.009980266999264,
+            "dispatch_p99_ms": 5.6922909989225445,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-5bw6t",
+                "work-69bcd85684-gvmlx",
+                "work-69bcd85684-rj4hq",
+                "work-69bcd85684-whmqk"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1181,
+            "first_new_reply_burst_s": 18.67201585100156,
+            "scale_sent_burst_s": 15.00828405700122,
+            "dispatch_p99_ms": 6.07513300019491,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-2rpf2",
+                "work-57585cfdf4-bs5bv",
+                "work-57585cfdf4-p7z4r",
+                "work-57585cfdf4-rm9b2"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 20.333333333333332,
+        "archive": "offnode-unattended/runs/scripted-08-1797251765315235000"
+      },
+      {
+        "pair": 9,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1164,
+            "first_new_reply_burst_s": 18.797309809999206,
+            "scale_sent_burst_s": 15.008603973999925,
+            "dispatch_p99_ms": 4.967525999745703,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-64npr",
+                "work-57585cfdf4-6qr8r",
+                "work-57585cfdf4-fcslg",
+                "work-57585cfdf4-k87r9"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 951,
+            "first_new_reply_burst_s": 36.771578316998784,
+            "scale_sent_burst_s": 15.008321724999405,
+            "dispatch_p99_ms": 5.464168998514651,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-6gfx2",
+                "work-69bcd85684-84c5v",
+                "work-69bcd85684-fpkz9",
+                "work-69bcd85684-htbsw"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 17.75,
+        "archive": "offnode-unattended/runs/scripted-09-1797252007812301000"
+      },
+      {
+        "pair": 10,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1189,
+            "first_new_reply_burst_s": 18.67203426800006,
+            "scale_sent_burst_s": 15.008048683001107,
+            "dispatch_p99_ms": 5.120826001075329,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-4kkqw",
+                "work-57585cfdf4-72pc7",
+                "work-57585cfdf4-blck8",
+                "work-57585cfdf4-fjpcb"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 931,
+            "first_new_reply_burst_s": 36.77178211000137,
+            "scale_sent_burst_s": 15.00817964199996,
+            "dispatch_p99_ms": 5.736167999202735,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-5jd4d",
+                "work-69bcd85684-8v797",
+                "work-69bcd85684-ljbnf",
+                "work-69bcd85684-wf46x"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 21.5,
+        "archive": "offnode-unattended/runs/scripted-10-1797252249330059000"
+      },
+      {
+        "pair": 11,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1190,
+            "first_new_reply_burst_s": 18.697050767999826,
+            "scale_sent_burst_s": 15.011845474999063,
+            "dispatch_p99_ms": 5.076575998828048,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-7tmlq",
+                "work-57585cfdf4-plskf",
+                "work-57585cfdf4-rbscq",
+                "work-57585cfdf4-tstd9"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 925,
+            "first_new_reply_burst_s": 36.74701277699933,
+            "scale_sent_burst_s": 15.009404849999555,
+            "dispatch_p99_ms": 4.880627000602544,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-fwgtv",
+                "work-69bcd85684-nt7m2",
+                "work-69bcd85684-q99qc",
+                "work-69bcd85684-qpkxc"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 22.083333333333332,
+        "archive": "offnode-unattended/runs/scripted-11-1797252490817929000"
+      },
+      {
+        "pair": 12,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 851,
+            "first_new_reply_burst_s": 36.69685331800065,
+            "scale_sent_burst_s": 15.009025892000864,
+            "dispatch_p99_ms": 4.942843001117581,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 124,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-7vcn4",
+                "work-69bcd85684-f92mg",
+                "work-69bcd85684-mccbp",
+                "work-69bcd85684-qcwhd"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1189,
+            "first_new_reply_burst_s": 18.647024183999747,
+            "scale_sent_burst_s": 15.005814181999085,
+            "dispatch_p99_ms": 5.604055999356206,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-ffr29",
+                "work-57585cfdf4-ng9h8",
+                "work-57585cfdf4-qm2lw",
+                "work-57585cfdf4-r86z8"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 28.166666666666668,
+        "archive": "offnode-unattended/runs/scripted-12-1797252732323656000"
+      },
+      {
+        "pair": 13,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 944,
+            "first_new_reply_burst_s": 36.72146548400087,
+            "scale_sent_burst_s": 15.009390224000526,
+            "dispatch_p99_ms": 6.605770000533084,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-9r2z4",
+                "work-69bcd85684-vlphn",
+                "work-69bcd85684-xqrz8",
+                "work-69bcd85684-zqggq"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1177,
+            "first_new_reply_burst_s": 18.64709297599984,
+            "scale_sent_burst_s": 15.008139973999278,
+            "dispatch_p99_ms": 5.695363999620895,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-66swk",
+                "work-57585cfdf4-dr6n9",
+                "work-57585cfdf4-gj4jn",
+                "work-57585cfdf4-jtxbh"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 19.416666666666668,
+        "archive": "offnode-unattended/runs/scripted-13-1797252973838343000"
+      },
+      {
+        "pair": 14,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 887,
+            "first_new_reply_burst_s": 36.72451427700071,
+            "scale_sent_burst_s": 15.01328793399989,
+            "dispatch_p99_ms": 4.869792001045425,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-4mwn2",
+                "work-69bcd85684-9t5fq",
+                "work-69bcd85684-rgq26",
+                "work-69bcd85684-z89gx"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1167,
+            "first_new_reply_burst_s": 18.72172164299991,
+            "scale_sent_burst_s": 15.00910247399952,
+            "dispatch_p99_ms": 5.85075299932214,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-88mmv",
+                "work-57585cfdf4-jdq5f",
+                "work-57585cfdf4-ljlsx",
+                "work-57585cfdf4-mgvvg"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 23.333333333333332,
+        "archive": "offnode-unattended/runs/scripted-14-1797253215369571000"
+      },
+      {
+        "pair": 15,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1193,
+            "first_new_reply_burst_s": 18.64662384999974,
+            "scale_sent_burst_s": 15.007636016000106,
+            "dispatch_p99_ms": 5.517666000741883,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-gjph9",
+                "work-57585cfdf4-t5s62",
+                "work-57585cfdf4-vfxsw",
+                "work-57585cfdf4-wwtd7"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 926,
+            "first_new_reply_burst_s": 36.72190956799932,
+            "scale_sent_burst_s": 15.006189265999637,
+            "dispatch_p99_ms": 5.100415999550023,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-bsfhf",
+                "work-69bcd85684-fw6zn",
+                "work-69bcd85684-g5tm6",
+                "work-69bcd85684-s8jws"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 22.25,
+        "archive": "offnode-unattended/runs/scripted-15-1797253456903096000"
+      },
+      {
+        "pair": 16,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1186,
+            "first_new_reply_burst_s": 18.647737351000615,
+            "scale_sent_burst_s": 15.009696099999928,
+            "dispatch_p99_ms": 5.438952000986319,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-77n2x",
+                "work-57585cfdf4-7p7kz",
+                "work-57585cfdf4-j7bp4",
+                "work-57585cfdf4-t7vdn"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 829,
+            "first_new_reply_burst_s": 36.69696160999956,
+            "scale_sent_burst_s": 15.009036724999532,
+            "dispatch_p99_ms": 5.090586999358493,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-4vrq8",
+                "work-69bcd85684-9nmmh",
+                "work-69bcd85684-vj874",
+                "work-69bcd85684-vv7jb"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 29.75,
+        "archive": "offnode-unattended/runs/scripted-16-1797253698314095000"
+      },
+      {
+        "pair": 17,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 833,
+            "first_new_reply_burst_s": 36.747659233999,
+            "scale_sent_burst_s": 15.009515431998807,
+            "dispatch_p99_ms": 4.849023998758639,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-49csg",
+                "work-69bcd85684-5wcs9",
+                "work-69bcd85684-6xwmn",
+                "work-69bcd85684-dllpq"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1193,
+            "first_new_reply_burst_s": 18.697281810000277,
+            "scale_sent_burst_s": 15.011568349998925,
+            "dispatch_p99_ms": 5.971465998300118,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-59vfg",
+                "work-57585cfdf4-hsnkd",
+                "work-57585cfdf4-sxr5p",
+                "work-57585cfdf4-wk9vm"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 30.0,
+        "archive": "offnode-unattended/runs/scripted-17-1797253939764304000"
+      },
+      {
+        "pair": 18,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "20": {
+            "offered": 1200,
+            "on_time": 924,
+            "first_new_reply_burst_s": 36.671825692999846,
+            "scale_sent_burst_s": 15.008738434000406,
+            "dispatch_p99_ms": 5.062002001068322,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-5bfv4",
+                "work-69bcd85684-cxxbx",
+                "work-69bcd85684-w6hbg",
+                "work-69bcd85684-xgp5m"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "0": {
+            "offered": 1200,
+            "on_time": 1174,
+            "first_new_reply_burst_s": 18.671774809999988,
+            "scale_sent_burst_s": 15.008675642000526,
+            "dispatch_p99_ms": 5.767085000115912,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 126,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-7wqkf",
+                "work-57585cfdf4-9sdwp",
+                "work-57585cfdf4-n5mf5",
+                "work-57585cfdf4-wv7g5"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 20.833333333333332,
+        "archive": "offnode-unattended/runs/scripted-18-1797254183230545000"
+      },
+      {
+        "pair": 19,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1170,
+            "first_new_reply_burst_s": 18.647909725999853,
+            "scale_sent_burst_s": 15.012248724000528,
+            "dispatch_p99_ms": 4.892950999419554,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-74tt6",
+                "work-57585cfdf4-pcrr5",
+                "work-57585cfdf4-vcgnl",
+                "work-57585cfdf4-vjmfd"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 895,
+            "first_new_reply_burst_s": 36.722149149998586,
+            "scale_sent_burst_s": 15.009895682998831,
+            "dispatch_p99_ms": 4.91362799948547,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-52q79",
+                "work-69bcd85684-7jlqx",
+                "work-69bcd85684-sf7ld",
+                "work-69bcd85684-zxv45"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 22.916666666666668,
+        "archive": "offnode-unattended/runs/scripted-19-1797254424685476000"
+      },
+      {
+        "pair": 20,
+        "accepted_attempt": 1,
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "window_burst_s": [
+          45,
+          75
+        ],
+        "trials": {
+          "0": {
+            "offered": 1200,
+            "on_time": 1197,
+            "first_new_reply_burst_s": 18.747633060000226,
+            "scale_sent_burst_s": 15.007815099999789,
+            "dispatch_p99_ms": 6.031455999618629,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-57585cfdf4-hgpfk",
+                "work-57585cfdf4-kdfxh",
+                "work-57585cfdf4-l8tqf",
+                "work-57585cfdf4-ptsbj"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          },
+          "20": {
+            "offered": 1200,
+            "on_time": 893,
+            "first_new_reply_burst_s": 36.74712219400135,
+            "scale_sent_burst_s": 15.012526559001344,
+            "dispatch_p99_ms": 6.445769000492874,
+            "observations": {
+              "warmup_all_on_time": true,
+              "all_successes_from_service_endpoints": true,
+              "new_endpoint_returned_a_success": true,
+              "state_samples": 125,
+              "state_errors": 0,
+              "initial_endpoint_absence_samples": 0,
+              "restarted_work_pods": [],
+              "observed_work_pods": [
+                "work-69bcd85684-44sgt",
+                "work-69bcd85684-6kf2g",
+                "work-69bcd85684-mwp24",
+                "work-69bcd85684-svsjm"
+              ],
+              "sampled_desired_counts": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "normal_minus_delayed_pp": 25.333333333333332,
+        "archive": "offnode-unattended/runs/scripted-20-1797254666140960000"
+      }
+    ],
+    "primary": {
+      "pairs": 20,
+      "median_pp": 22.166666666666664,
+      "paired_differences_pp": [
+        21.916666666666668,
+        24.916666666666668,
+        22.416666666666668,
+        18.333333333333332,
+        26.166666666666668,
+        20.0,
+        17.0,
+        20.333333333333332,
+        17.75,
+        21.5,
+        22.083333333333332,
+        28.166666666666668,
+        19.416666666666668,
+        23.333333333333332,
+        22.25,
+        29.75,
+        30.0,
+        20.833333333333332,
+        22.916666666666668,
+        25.333333333333332
+      ],
+      "percentile_95_ci_pp": [
+        20.583333333333332,
+        24.125
+      ]
+    }
+  },
+  "hpa": {
+    "completed": 20,
+    "planned": 20,
+    "pairs": [
+      {
+        "pair": 1,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1562
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 437,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.549344999963068,
+            "phase_offset_s": 12.714383363723755,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 17.226491689682007,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 23.09703931200056,
+            "recovery_s": 60,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 825
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 151,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.7609739999170415,
+            "phase_offset_s": 11.20964002609253,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 19.41036105155945,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 41.67173102900051,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 24.56666666666667,
+        "action_relative_gap_pp": 23.833333333333336,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-01-1797254936545884000"
+      },
+      {
+        "pair": 2,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 559
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 140,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.950922001124127,
+            "phase_offset_s": 3.749833822250366,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 25.40832209587097,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 5,
+            "first_new_reply_burst_s": 48.12190507300147,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1063
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 543,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.2075820003665285,
+            "phase_offset_s": 3.7649805545806885,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 32.71643257141113,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 7,
+            "first_new_reply_burst_s": 36.9221278189998,
+            "recovery_s": 75,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 16.8,
+        "action_relative_gap_pp": 33.58333333333333,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-02-1797255249369079000"
+      },
+      {
+        "pair": 3,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 410
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 116,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.668899001146201,
+            "phase_offset_s": 4.68848729133606,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 31.28336262702942,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 53.99708732700128,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1176
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 445,
+              "complete": true
+            },
+            "dispatch_p99_ms": 9.088966999115655,
+            "phase_offset_s": 11.747543334960938,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 26.788702726364136,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 31.972646023999914,
+            "recovery_s": 70,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 25.533333333333335,
+        "action_relative_gap_pp": 27.416666666666668,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-03-1797255586297276000"
+      },
+      {
+        "pair": 4,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 543
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 129,
+              "complete": true
+            },
+            "dispatch_p99_ms": 10.53507299911871,
+            "phase_offset_s": 3.7559170722961426,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 25.298680067062378,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 48.02384515599988,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1070
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 540,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.127677999960724,
+            "phase_offset_s": 18.768434286117554,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 31.96046471595764,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 7,
+            "first_new_reply_burst_s": 36.04831998500049,
+            "recovery_s": 75,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 17.56666666666667,
+        "action_relative_gap_pp": 34.25,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-04-1797255954316985000"
+      },
+      {
+        "pair": 5,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 422
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 142,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.588139000290539,
+            "phase_offset_s": 4.757612466812134,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 31.51248264312744,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 54.04822595100086,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 812
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 280,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.081008999899495,
+            "phase_offset_s": 12.70671796798706,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 26.146684885025024,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 31.147410857000068,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 13.0,
+        "action_relative_gap_pp": 11.5,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-05-1797256276181070000"
+      },
+      {
+        "pair": 6,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 847
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 141,
+              "complete": true
+            },
+            "dispatch_p99_ms": 8.34892199964088,
+            "phase_offset_s": 10.760427951812744,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 19.58718204498291,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 42.12231840399909,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1186
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 587,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.701704998704372,
+            "phase_offset_s": 12.710101127624512,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 30.220922708511353,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 35.1474271499992,
+            "recovery_s": 75,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 11.299999999999999,
+        "action_relative_gap_pp": 37.16666666666667,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-06-1797256600073086000"
+      },
+      {
+        "pair": 7,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 367
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 142,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.8149930013751145,
+            "phase_offset_s": 10.76663875579834,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 34.70456647872925,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 5,
+            "first_new_reply_burst_s": 56.07256603600035,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1337
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 554,
+              "complete": true
+            },
+            "dispatch_p99_ms": 8.649714000057429,
+            "phase_offset_s": 3.7820053100585938,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 26.193516731262207,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 7,
+            "first_new_reply_burst_s": 31.99815860700255,
+            "recovery_s": 65,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 32.33333333333333,
+        "action_relative_gap_pp": 34.333333333333336,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-07-1797256929954611000"
+      },
+      {
+        "pair": 8,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 402
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 149,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.849043998750858,
+            "phase_offset_s": 5.220855951309204,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 33.3628671169281,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 55.621808159001375,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 907
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 536,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.634129997313721,
+            "phase_offset_s": 18.786844491958618,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 35.3441104888916,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 5,
+            "first_new_reply_burst_s": 40.097203945999354,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 16.833333333333332,
+        "action_relative_gap_pp": 32.25,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-08-1797257267892169000"
+      },
+      {
+        "pair": 9,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 410
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 153,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.986086998746032,
+            "phase_offset_s": 3.6952505111694336,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 34.02519226074219,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 56.12210836799932,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1460
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 631,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.376670000667218,
+            "phase_offset_s": 11.720233678817749,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 24.450859308242798,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 29.12206635599796,
+            "recovery_s": 65,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 35.0,
+        "action_relative_gap_pp": 39.833333333333336,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-09-1797257596788715000"
+      },
+      {
+        "pair": 10,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1783
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 769,
+              "complete": true
+            },
+            "dispatch_p99_ms": 8.249987000453984,
+            "phase_offset_s": 10.70716667175293,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 20.092633485794067,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 24.07103168699905,
+            "recovery_s": 50,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 443
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 156,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.208135000837501,
+            "phase_offset_s": 11.777023315429688,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 31.566614627838135,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 53.071804242001235,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 44.66666666666667,
+        "action_relative_gap_pp": 51.083333333333336,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-10-1797257935695105000"
+      },
+      {
+        "pair": 11,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 675
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 482,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.174730002385331,
+            "phase_offset_s": 19.79357361793518,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 39.114381313323975,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 44.20074919599938,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 436
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 137,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.762556003901409,
+            "phase_offset_s": 6.761223793029785,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 30.639207363128662,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 53.02193507600168,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 7.966666666666667,
+        "action_relative_gap_pp": 28.749999999999996,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-11-1797258264587148000"
+      },
+      {
+        "pair": 12,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 862
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 507,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.823960997076938,
+            "phase_offset_s": 3.7446460723876953,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 36.20040798187256,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 5,
+            "first_new_reply_burst_s": 41.47444827899744,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 382
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 169,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.264965999638662,
+            "phase_offset_s": 2.8128952980041504,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 34.66619277000427,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 56.02128357699985,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 16.0,
+        "action_relative_gap_pp": 28.16666666666666,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-12-1797258591480684000"
+      },
+      {
+        "pair": 13,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 518
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 157,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.912644999829354,
+            "phase_offset_s": 11.64007830619812,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 27.32102060317993,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 49.19752315599908,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1169
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 627,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.479791001765989,
+            "phase_offset_s": 26.780592441558838,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 31.698469638824463,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 36.19701540100141,
+            "recovery_s": 70,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 21.7,
+        "action_relative_gap_pp": 39.16666666666666,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-13-1797258934456603000"
+      },
+      {
+        "pair": 14,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1444
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 616,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.523830001242459,
+            "phase_offset_s": 3.7296342849731445,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 25.262146949768066,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 7,
+            "first_new_reply_burst_s": 29.971831731003476,
+            "recovery_s": 65,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 456
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 144,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.812227999034803,
+            "phase_offset_s": 6.772139549255371,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 30.853044509887695,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 53.098159574998135,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 32.93333333333334,
+        "action_relative_gap_pp": 39.33333333333333,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-14-1797259285417455000"
+      },
+      {
+        "pair": 15,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1070
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 393,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.337540999287739,
+            "phase_offset_s": 11.582696199417114,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 27.54467797279358,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 7,
+            "first_new_reply_burst_s": 32.671134232998156,
+            "recovery_s": 70,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 622
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 109,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.22708500304725,
+            "phase_offset_s": 11.221429109573364,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 19.56376075744629,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 41.6468026529983,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 14.933333333333335,
+        "action_relative_gap_pp": 23.666666666666668,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-15-1797259610324358000"
+      },
+      {
+        "pair": 16,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1571
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 451,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.983494997257367,
+            "phase_offset_s": 11.677923202514648,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 17.70336890220642,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 23.198808477998682,
+            "recovery_s": 55,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 682
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 80,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.2673129978065845,
+            "phase_offset_s": 12.743512153625488,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 17.19988489151001,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 5,
+            "first_new_reply_burst_s": 40.021725318998506,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 29.63333333333333,
+        "action_relative_gap_pp": 30.91666666666667,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-16-1797259930157770000"
+      },
+      {
+        "pair": 17,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 684
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 484,
+              "complete": true
+            },
+            "dispatch_p99_ms": 8.29030699969735,
+            "phase_offset_s": 3.672584056854248,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 39.6671199798584,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 44.17165040300097,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 520
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 170,
+              "complete": true
+            },
+            "dispatch_p99_ms": 7.723108999925898,
+            "phase_offset_s": 7.870876789093018,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 29.04138422012329,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 50.948395699000685,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 5.466666666666667,
+        "action_relative_gap_pp": 26.166666666666664,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-17-1797260244989698000"
+      },
+      {
+        "pair": 18,
+        "accepted_attempt": 1,
+        "phase": "late",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1016
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 373,
+              "complete": true
+            },
+            "dispatch_p99_ms": 8.396711000386858,
+            "phase_offset_s": 11.665868759155273,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 28.809773445129395,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 33.198126316001435,
+            "recovery_s": 75,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 573
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 163,
+              "complete": true
+            },
+            "dispatch_p99_ms": 6.010801000229549,
+            "phase_offset_s": 5.21338963508606,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 24.663211345672607,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 46.6479475720007,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 14.766666666666667,
+        "action_relative_gap_pp": 17.5,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-18-1797260585978423000"
+      },
+      {
+        "pair": 19,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          0,
+          20
+        ],
+        "trials": {
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1597
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 454,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.292287998599932,
+            "phase_offset_s": 3.72397518157959,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 16.728296995162964,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 6,
+            "first_new_reply_burst_s": 22.04730556099821,
+            "recovery_s": 65,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 495
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 83,
+              "complete": true
+            },
+            "dispatch_p99_ms": 4.395960000692867,
+            "phase_offset_s": 11.763270139694214,
+            "in_assigned_phase": false,
+            "first_action_burst_s": 24.332683801651,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 4,
+            "first_new_reply_burst_s": 47.147444030997576,
+            "recovery_s": null,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 36.73333333333333,
+        "action_relative_gap_pp": 30.91666666666667,
+        "both_in_assigned_phase": false,
+        "archive": "offnode-unattended/runs/hpa-19-1797260942035152000"
+      },
+      {
+        "pair": 20,
+        "accepted_attempt": 1,
+        "phase": "early",
+        "gate_order_s": [
+          20,
+          0
+        ],
+        "trials": {
+          "20": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 955
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 89,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.584211998211686,
+            "phase_offset_s": 2.734786033630371,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 12.887490034103394,
+            "first_desired_replicas": 3,
+            "peak_desired_replicas": 7,
+            "first_new_reply_burst_s": 35.14670781699897,
+            "recovery_s": 75,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          },
+          "0": {
+            "checks": {
+              "no_scripted_scale": true,
+              "phase_counts": true,
+              "request_schedule": true,
+              "dispatch": true,
+              "readiness_and_mode": true,
+              "placement": true
+            },
+            "burst": {
+              "offered": 3000,
+              "on_time": 1198
+            },
+            "warm": {
+              "offered": 200,
+              "on_time": 200
+            },
+            "after_action": {
+              "offered": 1200,
+              "on_time": 602,
+              "complete": true
+            },
+            "dispatch_p99_ms": 5.565789000684163,
+            "phase_offset_s": 3.702486515045166,
+            "in_assigned_phase": true,
+            "first_action_burst_s": 30.535757541656494,
+            "first_desired_replicas": 4,
+            "peak_desired_replicas": 5,
+            "first_new_reply_burst_s": 35.197897234000266,
+            "recovery_s": 70,
+            "poll_errors": 0,
+            "initial_endpoint_absence_polls": 0,
+            "restarted_work_pods": []
+          }
+        },
+        "normal_minus_delayed_pp": 8.099999999999996,
+        "action_relative_gap_pp": 42.75000000000001,
+        "both_in_assigned_phase": true,
+        "archive": "offnode-unattended/runs/hpa-20-1797261294922420000"
+      }
+    ],
+    "primary": {
+      "pairs": 20,
+      "median_pp": 17.200000000000003,
+      "paired_differences_pp": [
+        24.56666666666667,
+        16.8,
+        25.533333333333335,
+        17.56666666666667,
+        13.0,
+        11.299999999999999,
+        32.33333333333333,
+        16.833333333333332,
+        35.0,
+        44.66666666666667,
+        7.966666666666667,
+        16.0,
+        21.7,
+        32.93333333333334,
+        14.933333333333335,
+        29.63333333333333,
+        5.466666666666667,
+        14.766666666666667,
+        36.73333333333333,
+        8.099999999999996
+      ],
+      "percentile_95_ci_pp": [
+        14.850000000000001,
+        27.583333333333332
+      ]
+    },
+    "action_aligned": {
+      "pairs": 20,
+      "median_pp": 31.583333333333336,
+      "paired_differences_pp": [
+        23.833333333333336,
+        33.58333333333333,
+        27.416666666666668,
+        34.25,
+        11.5,
+        37.16666666666667,
+        34.333333333333336,
+        32.25,
+        39.833333333333336,
+        51.083333333333336,
+        28.749999999999996,
+        28.16666666666666,
+        39.16666666666666,
+        39.33333333333333,
+        23.666666666666668,
+        30.91666666666667,
+        26.166666666666664,
+        17.5,
+        30.91666666666667,
+        42.75000000000001
+      ],
+      "percentile_95_ci_pp": [
+        28.083333333333332,
+        35.75
+      ]
+    },
+    "phase_matched": {
+      "pairs": 8,
+      "median_pp": 16.4,
+      "paired_differences_pp": [
+        24.56666666666667,
+        16.8,
+        11.299999999999999,
+        44.66666666666667,
+        16.0,
+        14.933333333333335,
+        29.63333333333333,
+        8.099999999999996
+      ],
+      "percentile_95_ci_pp": [
+        11.299999999999999,
+        27.1
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+analysis,window,pairs,median_normal_minus_delayed_pp,ci95_lower_pp,ci95_upper_pp
+Scripted primary,Burst 45–75 s,20,22.166666666666664,20.583333333333332,24.125
+HPA primary,Burst 0–75 s,20,17.2,14.850000000000001,27.583333333333336
+HPA action-aligned,First 30 s after the recorded action,20,31.583333333333336,28.083333333333336,35.75
+HPA phase-matched sensitivity,"Burst 0–75 s, both gates in assigned phase",8,16.4,11.3,27.1
