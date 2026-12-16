@@ -12,7 +12,7 @@ The load generator and work pods ran on separate Kubernetes nodes in the same Do
 | Stock CPU HPA | 20 pairs with 0-s and 20-s gates; full 75-s burst | 17.2 percentage points (95% bootstrap interval: 14.9–27.6) |
 | Delay sweep | Five blocks with 0-, 5-, 10-, 20-, and 40-s gates; burst seconds [75, 105) | 40-s gate: 24.2 points lower than its paired 0-s trial |
 
-Differences compare normal readiness with delayed readiness. In every scripted trial, at least one added pod returned a successful reply before the primary window began. An exploratory diagnostic pair and a single quota-intervention pair investigate what happened at the starting pods; they do not estimate the mechanism's variation across runs. These findings are specific to the recorded workload and environment.
+Differences compare normal readiness with delayed readiness. In every scripted trial, at least one added pod returned a successful reply before the primary window began. An exploratory diagnostic pair examined which pods handled late requests. In ten follow-up pairs under the 20-s gate, raising the starting pods’ CPU limits from 350 to 700 mCPU improved on-time success in seconds [50, 75) by a median of 13.3 percentage points (95% bootstrap interval, 11.9 to 15.4). These findings are specific to the recorded workload and environment.
 
 The [frozen protocol](experiments/readiness/offnode-study-v1-protocol.md) and [schedule](experiments/readiness/offnode-study-v1-schedule.json) describe the planned comparisons. The [results guide](manuscript/results/README.md) links exact counts, paired estimates, and figures. The [archive inventory](experiments/readiness/offnode-archives/README.md) describes the saved traces.
 
@@ -34,6 +34,7 @@ The rebuild reads saved traces without starting Kubernetes. It checks 20 scripte
 | Per-pair counts, timings, phase, and recovery | [paired-counts.csv](manuscript/results/paired-counts.csv) |
 | Sweep trial counts and summary | [sweep-counts.csv](manuscript/results/sweep-counts.csv), [sweep-summary.csv](manuscript/results/sweep-summary.csv) |
 | Exploratory quota comparison | [quota-check.csv](manuscript/results/quota-check.csv) |
+| CPU calibration, backlog model, sweep recovery, and ten quota pairs | [Follow-up data and replay instructions](followup/README.md) |
 | Paper figures | [recovery timeline](manuscript/results/recovery-timeline.pdf), [readiness sweep](manuscript/results/readiness-sweep.pdf) |
 
 ## Repository structure
@@ -48,5 +49,6 @@ The rebuild reads saved traces without starting Kubernetes. It checks 20 scripte
 | [`experiments/readiness/hpa-paired/`](experiments/readiness/hpa-paired/) | HPA experiment and analysis code. |
 | [`manuscript/results/`](manuscript/results/) | Result tables, figures, and scripts to rebuild them from the archives. |
 | [`literature-review/`](literature-review/) | Screening decisions, evidence matrix, and related-work audit. |
+| [`followup/`](followup/) | CPU calibration, frozen model, raw quota trials, and replay instructions. |
 
 The [study runner](experiments/readiness/run_offnode_study.py), protocol, and schedule describe how the experiments were conducted. A fresh run requires a suitable dedicated Kubernetes environment and produces new measurements.
